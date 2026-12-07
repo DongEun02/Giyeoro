@@ -7,12 +7,12 @@ declare global {
   }
 }
 
-const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim();
+const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "";
 const localHostnames = new Set(["localhost", "127.0.0.1", "[::1]"]);
 let initialized = false;
 
 const isAnalyticsEnabled = () => (
-  import.meta.env.PROD
+  process.env.NODE_ENV === "production"
   && typeof window !== "undefined"
   && !!measurementId
   && !localHostnames.has(window.location.hostname)

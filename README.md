@@ -21,10 +21,10 @@
 
 ## 로컬 실행
 
-Node.js와 PostgreSQL 데이터베이스가 필요합니다. GitHub OAuth 앱의 callback URL은 `http://127.0.0.1:5173/api/auth/github/callback`로 설정합니다.
+Next.js App Router 기반입니다. Node.js 20.9 이상과 PostgreSQL 데이터베이스가 필요합니다. GitHub OAuth 앱의 callback URL은 `http://127.0.0.1:5173/api/auth/github/callback`로 설정합니다.
 
 ```bash
-npm install
+npm ci
 cp .env.example .env.local
 ```
 
@@ -41,11 +41,10 @@ cp .env.example .env.local
 | `APP_URL` | 서비스 주소. 로컬에서는 `http://127.0.0.1:5173` |
 
 ```bash
-npm run db:migrate
 npm run dev
 ```
 
-브라우저에서 `http://127.0.0.1:5173`을 엽니다. `npm run build`로 타입 검사와 프로덕션 빌드를, `npm test`로 테스트를 실행할 수 있습니다.
+브라우저에서 `http://127.0.0.1:5173`을 엽니다. `npm run build`로 타입 검사와 프로덕션 빌드를, `npm run start`로 프로덕션 서버를 실행합니다. `npm test`는 기존 테스트를 실행합니다. 개발 DB 초기 설정이 필요한 경우에만 연결 대상을 확인하고 `npm run db:migrate`를 실행합니다.
 
 ## 누락된 기여 복구
 
@@ -61,3 +60,22 @@ npm run db:recover-prs -- --login GitHub아이디 --apply
 ## 데이터와 공개 범위
 
 GitHub 프로필, 동기화한 공개 PR, 숨긴 프로젝트와 동기화 상태는 계정별로 데이터베이스에 저장됩니다. 로그인 전 브라우저에 저장된 작업 목록이 있으면 로그인 후 계정으로 옮깁니다. 공개 포트폴리오와 공유본은 로그인 없이 볼 수 있으며 방문자에게 편집 권한을 제공하지 않습니다.
+
+## App Router 전환과 스타일
+
+페이지·레이아웃·API는 `src/app/`, 현재 화면은 `src/views/`에 있습니다. Nest 이전까지 인증·기여 API는 기존 서버 서비스를 Route Handler에서 재사용합니다. 이전 이슈·번역 화면용 API는 포함하지 않습니다.
+페이지 메타데이터는 서버에서 생성하지만 로그인한 기여 데이터 조회는 아직 클라이언트 방식입니다. DB와 공유 링크의 데이터 계약은 변경하지 않습니다.
+
+Figma 디자인 시스템 기반 Emotion 테마와 SSR 레지스트리를 추가했습니다. 기존 CSS·Tailwind 화면은 리디자인 전까지 임시 유지합니다.
+
+### 테스트 도구
+
+- 단위: Jest (`npm run test:unit`, `tests/unit/`)
+- 컴포넌트: Jest + RTL (`npm run test:components`, `tests/components/`)
+- E2E: Playwright (`npm run test:e2e`, `tests/e2e/`)
+
+요청에 따라 새 테스트 코드는 추가하지 않았습니다. 해당 명령은 테스트 파일 작성 후 사용하며 현재는 No tests found가 나올 수 있습니다. 기존 테스트는 `npm test`로 실행합니다. Playwright 브라우저가 없다면 `npx playwright install chromium`으로 설치합니다.
+
+### GA 환경변수 변경
+
+Next.js에서는 `VITE_GA_MEASUREMENT_ID` 대신 `NEXT_PUBLIC_GA_MEASUREMENT_ID`를 사용합니다. GA를 유지하려면 Vercel의 Production 환경에 Config로 등록한 뒤 배포하세요. 클라이언트 공개 값이며 비밀 키를 넣지 않습니다.

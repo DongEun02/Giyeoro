@@ -13,7 +13,7 @@
 - PR 생성·병합·운영 배포는 각각 사용자 요청 범위를 따른다. 강제 push와 이력 재작성도 임의로 하지 않는다.
 
 ## 아키텍처와 데이터
-- 현재는 React·Vite + Vercel Functions + Neon이다.
+- 현재는 Next.js App Router + Route Handlers + Neon이다.
 - 목표는 Next.js → Vercel, NestJS → 별도 서버·Docker, 기존 Neon 유지다.
 - 기존 계정·기여·숨김 기록·동기화 상태·공유 링크와 스냅샷 형식을 보존한다.
 - 개발·테스트 쓰기는 분리된 개발 DB에서 수행하고, 운영 DB 초기화·삭제·자동 스키마 동기화를 금지한다.
