@@ -1,0 +1,86 @@
+name: Sync Projects
+
+on:
+  issues:
+    types: [opened, reopened, closed]
+  pull_request_target:
+    branches: [dev]
+    types: [opened, reopened, ready_for_review, converted_to_draft, closed]
+
+permissions: {}
+
+concurrency:
+  group: project-${{ github.event.issue.node_id || github.event.pull_request.node_id }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check credentials
+        id: config
+        env:
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+        run: |
+          if [ -z "$PROJECT_TOKEN" ]; then
+            echo '::warning::PROJECT_TOKEN is missing; Projects sync is not enabled.'
+            echo 'enabled=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'enabled=true' >> "$GITHUB_OUTPUT"
+          fi
+      # No checkout or execution of PR code: this event has access to secrets.
+      - name: Add item and synchronize status
+        if: steps.config.outputs.enabled == 'true'
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          github-token: ${{ secrets.PROJECT_TOKEN }}
+          script: |
+            const contentId = (context.payload.issue ?? context.payload.pull_request).node_id;
+            const { user } = await github.graphql(`
+              query($owner: String!, $number: Int!) {
+                user(login: $owner) {
+                  projectV2(number: $number) {
+                    id
+                    field(name: "Status") {
+                      ... on ProjectV2SingleSelectField { id options { id name } }
+                    }
+                  }
+                }
+              }
+            `, { owner: 'DongEun02', number: 2 });
+            const project = user?.projectV2;
+            if (!project?.field?.options) throw new Error('Project 2 or its Status field is unavailable.');
+            // Read current state so a queued older event cannot undo a newer state.
+            const { node } = await github.graphql(`
+              query($id: ID!) {
+                node(id: $id) {
+                  ... on Issue { state }
+                  ... on PullRequest { state isDraft }
+                }
+              }
+            `, { id: contentId });
+            if (!node?.state) throw new Error('Issue or PR is unavailable.');
+            const status = node.state !== 'OPEN' ? 'Done'
+              : context.payload.pull_request && !node.isDraft ? 'In Progress' : 'Todo';
+            const option = project.field.options.find(value => value.name === status);
+            if (!option) throw new Error(`Create the Status option "${status}" in Project 2.`);
+            const result = await github.graphql(`
+              mutation($project: ID!, $content: ID!) {
+                addProjectV2ItemById(input: {projectId: $project, contentId: $content}) {
+                  item { id }
+                }
+              }
+            `, { project: project.id, content: contentId });
+            await github.graphql(`
+              mutation($project: ID!, $item: ID!, $field: ID!, $option: String!) {
+                updateProjectV2ItemFieldValue(input: {
+                  projectId: $project, itemId: $item, fieldId: $field,
+                  value: {singleSelectOptionId: $option}
+                }) { projectV2Item { id } }
+              }
+            `, {
+              project: project.id, item: result.addProjectV2ItemById.item.id,
+              field: project.field.id, option: option.id
+            });
+            core.info(`Project 2 status synchronized: ${status}`);
