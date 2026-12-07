@@ -1,6 +1,6 @@
 # 개발 안내
 
-## 로컬 실행 · 현재 Vite 프로젝트
+## 로컬 실행 · 현재 Next.js 프로젝트
 
 ```bash
 npm ci
@@ -30,7 +30,7 @@ feat/* · fix/* · refactor/* · chore/*
 | --- | --- |
 | `npm test` | 기존 Node 테스트 실행 |
 | `npm run typecheck` | 타입 검사 |
-| `npm run build` | 타입 검사와 Vite 빌드 |
+| `npm run build` | 타입 검사와 Next.js 빌드 |
 | `npm run preview` | 빌드 결과 미리보기 |
 
 ## 목표 테스트 체계
@@ -41,5 +41,5 @@ feat/* · fix/* · refactor/* · chore/*
 | 컴포넌트 통합 | Jest + RTL | 필터·공개 범위·숨김·복구·오류·재시도 |
 | E2E | Playwright | 브라우저 → API → 개발 DB의 핵심 여정 |
 
-도입 계획이며 설치 완료를 뜻하지 않습니다. 기존 회귀 시나리오를 유지하며 이전합니다.
-사용자 관점의 결과를 검증하고 운영 DB에 쓰지 않습니다. Next.js·NestJS 실행 방법은 실제 전환 후 갱신합니다.
+도구 설정은 완료했지만 새 테스트 코드는 컴포넌트 개편 후 작성합니다. 기존 회귀 시나리오를 유지하며 이전합니다.
+사용자 관점의 결과를 검증하고 운영 DB에 쓰지 않습니다. `npm run start`로 Next.js 프로덕션 서버를 실행합니다. NestJS는 아직 도입 전입니다.

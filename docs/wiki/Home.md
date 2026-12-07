@@ -23,10 +23,10 @@ GitHub의 공개 PR을 프로젝트별로 모으고 공유하는 서비스입니
 
 | 영역 | 현재 구현 | 전환 목표 |
 | --- | --- | --- |
-| 화면 | React · Vite · React Router | Next.js · SSR · 디자인 개편 |
-| 백엔드 | Vercel Functions | NestJS · 별도 서버 · Docker |
+| 화면 | Next.js App Router (기본 구조) | 데이터 SSR · Emotion 리디자인 |
+| 백엔드 | Route Handlers + 기존 서버 로직 | NestJS · 별도 서버 · Docker |
 | 데이터 | Neon PostgreSQL | 기존 DB와 데이터 유지 |
-| 테스트 | Node 테스트 러너 | Jest · RTL · Playwright |
+| 테스트 | 기존 Node 테스트 + 도구 설정 | 새 화면에 Jest · RTL · Playwright 적용 |
 
 > 목표 구성은 구현 완료를 뜻하지 않습니다. Wiki는 `dev`의 개발 문서를 반영하므로 운영 서비스와 다를 수 있습니다.
 

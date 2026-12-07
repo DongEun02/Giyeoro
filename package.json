@@ -4,35 +4,51 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
-    "test": "node --import tsx --test server/githubIssueAvailabilityService.test.ts server/githubPullRequestService.test.ts server/githubPullRequestSyncService.test.ts server/githubRecommendationsService.test.ts server/publicPortfolioService.test.ts shared/contributionCategories.test.ts src/services/issueDifficulty.test.ts src/services/userWorkspace.test.ts src/services/workspace.test.ts src/services/publicPortfolio.test.ts",
+    "dev": "next dev --webpack --hostname 127.0.0.1 --port 5173",
+    "build": "next build --webpack",
+    "test": "npm run test:legacy",
     "db:migrate": "dotenv -e .env.local -e .env.development.local -- tsx scripts/migrate.ts",
     "db:recover-prs": "dotenv -e .env.local -e .env.development.local -- tsx scripts/recoverMissingPullRequests.ts",
     "db:sync-catalog": "dotenv -e .env.local -e .env.development.local -- tsx scripts/syncDeepWikiCatalog.ts",
-    "preview": "vite preview --host 127.0.0.1",
-    "typecheck": "tsc --noEmit"
+    "preview": "npm run start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "start": "next start --hostname 127.0.0.1 --port 5173",
+    "test:legacy": "node --import tsx --test server/githubIssueAvailabilityService.test.ts server/githubPullRequestService.test.ts server/githubPullRequestSyncService.test.ts server/githubRecommendationsService.test.ts server/publicPortfolioService.test.ts shared/contributionCategories.test.ts src/services/issueDifficulty.test.ts src/services/userWorkspace.test.ts src/services/workspace.test.ts src/services/publicPortfolio.test.ts",
+    "test:unit": "jest --selectProjects unit --runInBand",
+    "test:components": "jest --selectProjects components --runInBand",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/functions": "^3.7.5",
     "drizzle-orm": "^0.45.2",
+    "next": "^16.5.0",
     "pg": "^8.22.0",
-    "react": "latest",
-    "react-dom": "latest",
-    "react-router-dom": "^7.18.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "latest",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/jest": "^30.0.0",
     "@types/node": "latest",
     "@types/pg": "^8.20.0",
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "@vitejs/plugin-react": "latest",
     "dotenv-cli": "^11.0.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "tailwindcss": "latest",
     "tsx": "^4.23.1",
-    "typescript": "5.9.3",
-    "vite": "latest"
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 const SITE_URL = "https://giyeoro.vercel.app";
 
 type SeoConfig = {
@@ -64,20 +66,15 @@ function getSeoConfig(pathname: string): SeoConfig {
   return DEFAULT_SEO;
 }
 
-function setMetaContent(selector: string, content: string) {
-  document.querySelector<HTMLMetaElement>(selector)?.setAttribute("content", content);
-}
-
-export function updateSeoMetadata(pathname: string) {
-  const config = getSeoConfig(pathname);
-  const canonicalUrl = `${SITE_URL}${config.canonicalPath}`;
-
-  document.title = config.title;
-  setMetaContent('meta[name="description"]', config.description);
-  setMetaContent('meta[property="og:title"]', config.title);
-  setMetaContent('meta[property="og:description"]', config.description);
-  setMetaContent('meta[property="og:url"]', canonicalUrl);
-  setMetaContent('meta[name="twitter:title"]', config.title);
-  setMetaContent('meta[name="twitter:description"]', config.description);
-  document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute("href", canonicalUrl);
+export function getPageMetadata(pathname: string): Metadata {
+  const { title, description, canonicalPath } = getSeoConfig(pathname);
+  const url = `${SITE_URL}${canonicalPath}`;
+  return {
+    title, description,
+    alternates: { canonical: url },
+    robots: pathname === "/contributions" || pathname === "/mypage" || pathname.startsWith("/portfolio/")
+      ? { index: false, follow: false } : { index: true, follow: true },
+    openGraph: { type: "website", locale: "ko_KR", siteName: "기여로", title, description, url },
+    twitter: { card: "summary", title, description }
+  };
 }

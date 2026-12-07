@@ -11,3 +11,10 @@
 - 랜딩 하단 CTA는 흰 배경, 얇은 테두리의 둥근 박스, 네이비 버튼을 사용한다. 데스크톱·모바일에 함께 적용한다.
 - Figma의 Noto Sans KR은 기존 Pretendard 부재에 따른 대체다. 코드 폰트 변경을 자동으로 결정하지 말고 적용할 폰트와 사용 가능 여부를 확인한다.
 - 화면 구현 시 모바일, 로딩, 빈 목록, 오류, 키보드 조작과 포커스 상태를 함께 확인한다. Figma만 수정하라는 작업에서는 제품 코드를 변경하지 않는다.
+
+## Emotion 전환 단계
+
+- Figma Foundations의 색상·간격·모서리·타이포그래피는 `src/styles/theme.ts`가 기준이다.
+- `src/app/EmotionRegistry.tsx`가 요청별 cache와 useServerInsertedHTML을 연결한다. Emotion 사용 컴포넌트는 Client Component로 작성한다.
+- 현재는 기반 구성만 적용한다. 기존 CSS·Tailwind 화면은 임시 유지하고, 리디자인하면서 Emotion으로 교체한다.
+- Figma의 Noto Sans KR은 테마에 기록했지만 웹폰트 로딩·기존 화면 폰트 변경은 이번 작업 범위에 넣지 않았다.

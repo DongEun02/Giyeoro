@@ -2,8 +2,8 @@
 
 ## 현재 구현
 
-- 화면: React, Vite, React Router
-- 백엔드: Vercel Functions의 `api/`와 `server/` 서비스
+- 화면: Next.js App Router (1차 구조 전환)
+- 백엔드: Next.js Route Handlers와 기존 `server/` 서비스
 - DB: Neon PostgreSQL, Drizzle과 pg
 - 로그인: GitHub OAuth와 서명된 세션 쿠키
 - 공유: 생성 시점의 포트폴리오를 JSONB 스냅샷으로 저장
@@ -16,7 +16,7 @@
 - DB: 기존 Neon과 사용자·기여·숨김·동기화·공유 데이터 보존
 - 디자인: 확정된 네이비 Figma 시안 적용, 기존 기여 리스트·PR 공유 페이지 유지
 
-목표 구조는 아직 구현되지 않았습니다. 서버 제공자·도메인·배포 파이프라인은 추후 결정합니다.
+Next.js 기본 구조만 이전했으며 NestJS와 디자인 개편은 아직 구현되지 않았습니다. 서버 제공자·도메인·배포 파이프라인은 추후 결정합니다.
 첫 전환 단위는 로그인한 사용자의 저장된 기여 목록을 새 API와 화면에서 표시하는 흐름입니다.
 
 ## 데이터 보존

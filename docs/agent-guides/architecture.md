@@ -4,13 +4,15 @@
 
 | 경로 | 역할 |
 | --- | --- |
-| `src/` | React·Vite·React Router 화면과 클라이언트 서비스 |
-| `api/` | Vercel Functions 진입점 |
+| `src/app/` | Next.js App Router 페이지·레이아웃·공통 클라이언트 셸·API Route Handlers |
+| `src/views/` | 현재 사용하는 랜딩·대시보드·포트폴리오·개인정보 화면 |
+| `src/styles/` | Figma 기반 Emotion 테마와 타입 |
+| `server/routeAdapter.ts` | Nest 이전까지 기존 Node 핸들러를 Web Request/Response에 연결하는 임시 어댑터 |
 | `server/` | 인증, DB 접근, GitHub 연동과 서버 서비스 |
 | `shared/` | 프론트·서버가 공유하는 타입과 규칙 |
 | `database/migrations/` | PostgreSQL SQL 마이그레이션 |
 | `scripts/` | 마이그레이션, PR 복구, 저장소 카탈로그 관리 |
-| `vercel.json` | 현재 SPA 라우팅과 응답 헤더 |
+| `vercel.json` | Next.js 프레임워크 지정과 응답 헤더 |
 
 - 현재 DB 접근은 Drizzle과 `pg`를 사용한다. 스키마는 SQL 마이그레이션과 실제 쿼리를 함께 확인한다.
 - `/api/workspace`는 `operation` 파라미터로 기여 목록, 동기화, PR 조회, 포트폴리오 미리보기, 공유 스냅샷 기능을 분기한다.
@@ -25,3 +27,11 @@
 - 첫 기능 단위는 로그인한 사용자의 저장된 기여 목록 조회다. 인증 → DB 조회 → 새 화면 표시 → 배포까지 연결한 뒤 쓰기 기능으로 확장한다.
 - 기존 서버 로직을 먼저 재사용하거나 분리한다. 프레임워크 전환과 무관한 비즈니스 규칙 변경을 같은 작업에 섞지 않는다.
 - Next.js·NestJS·Docker 스크립트와 새 디렉터리는 실제로 추가된 뒤 이 문서에 반영한다. 아직 없는 명령이나 경로를 존재하는 것처럼 안내하지 않는다.
+
+## App Router 1차 전환 범위
+
+- React Router·Vite 진입점을 제거하고 기존 활성 URL을 App Router로 이전했다. 예전 이슈·번역 화면과 API 진입점은 이전하지 않았다. 미이전 API는 404다.
+- 서버 메타데이터는 페이지에서 생성한다. 기여·포트폴리오 데이터는 현재 클라이언트 요청 방식이며 로그인 후 목록 데이터 SSR은 후속 작업이다.
+- 인증·workspace API 경로, 세션 쿠키, 스냅샷·DB 계약은 유지한다. 기존 서버 서비스는 필요한 것부터 재사용하며 NestJS는 아직 도입하지 않았다.
+- Emotion SSR 레지스트리·테마만 구성했다. 기존 CSS·Tailwind는 사용자 합의에 따라 리디자인 전까지 임시 유지한다.
+- 기존 서버의 .js ESM import를 유지하기 위해 Webpack의 extensionAlias를 사용한다. 실행 명령에 --webpack을 명시했다.
