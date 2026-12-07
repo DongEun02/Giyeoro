@@ -1,0 +1,79 @@
+name: Sync Wiki
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - docs/wiki/**
+      - scripts/sync-wiki.py
+      - .github/workflows/wiki-sync.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wiki-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check credentials
+        id: config
+        env:
+          WIKI_TOKEN: ${{ secrets.WIKI_TOKEN }}
+        run: |
+          if [ -z "$WIKI_TOKEN" ]; then
+            echo '::warning::WIKI_TOKEN is missing; Wiki sync is not enabled.'
+            echo 'enabled=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'enabled=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Checkout latest dev documentation
+        if: steps.config.outputs.enabled == 'true'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: dev
+          persist-credentials: false
+      - name: Validate Wiki source files
+        if: steps.config.outputs.enabled == 'true'
+        run: |
+          set -euo pipefail
+          for required in scripts/sync-wiki.py docs/wiki/Home.md; do
+            if [ ! -f "$required" ]; then
+              echo "::error::Missing $required on dev. Commit the Wiki script and docs/wiki pages with this workflow."
+              exit 1
+            fi
+          done
+      - name: Publish managed Wiki pages
+        if: steps.config.outputs.enabled == 'true'
+        env:
+          WIKI_TOKEN: ${{ secrets.WIKI_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          auth="$(printf 'x-access-token:%s' "$WIKI_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          export GIT_TERMINAL_PROMPT=0
+          wiki_dir="$RUNNER_TEMP/giyeoro-wiki"
+          if ! git clone "https://github.com/$REPOSITORY.wiki.git" "$wiki_dir"; then
+            echo '::error::Cannot clone Wiki. Create its first page and check WIKI_TOKEN permissions.'
+            exit 1
+          fi
+          python3 scripts/sync-wiki.py docs/wiki "$wiki_dir"
+          git -C "$wiki_dir" add --all
+          if git -C "$wiki_dir" diff --cached --quiet; then
+            echo 'Wiki is already up to date.'
+            exit 0
+          fi
+          git -C "$wiki_dir" config user.name 'github-actions[bot]'
+          git -C "$wiki_dir" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C "$wiki_dir" commit -m "docs: sync from dev $(git rev-parse --short HEAD)"
+          git -C "$wiki_dir" push origin HEAD
