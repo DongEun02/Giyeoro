@@ -35,10 +35,20 @@ jobs:
           fi
       - name: Checkout latest dev documentation
         if: steps.config.outputs.enabled == 'true'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: dev
           persist-credentials: false
+      - name: Validate Wiki source files
+        if: steps.config.outputs.enabled == 'true'
+        run: |
+          set -euo pipefail
+          for required in scripts/sync-wiki.py docs/wiki/Home.md; do
+            if [ ! -f "$required" ]; then
+              echo "::error::Missing $required on dev. Commit the Wiki script and docs/wiki pages with this workflow."
+              exit 1
+            fi
+          done
       - name: Publish managed Wiki pages
         if: steps.config.outputs.enabled == 'true'
         env:
