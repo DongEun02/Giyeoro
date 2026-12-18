@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "@emotion/styled";
-import { BrandMark } from "../BrandMark";
+import { BrandMark } from "../ui/BrandMark";
 
 export const ShellContainer = styled.div(({ theme }) => ({
   width: "100%",

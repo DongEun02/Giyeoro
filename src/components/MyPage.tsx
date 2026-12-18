@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { BrandMark } from "./BrandMark";
-import { Icons } from "./Icons";
+import { BrandMark } from "../shared/ui/BrandMark";
+import { Icons } from "../shared/ui/Icons";
 import { getRepoVisual } from "../data/content";
 import type { WorkspaceItem } from "../services/userWorkspace";
 import type { AuthUser } from "../services/auth";

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import styled from "@emotion/styled";
-import { ActionLink } from "../../components/ui/Action";
+import { ActionLink } from "../../shared/ui/Action";
 import { LandingHero } from "./LandingHero";
 import { LandingSteps } from "./LandingSteps";
 import { LandingSharing } from "./LandingSharing";

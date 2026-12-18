@@ -1,4 +1,4 @@
-import { Icons } from "./Icons";
+import { Icons } from "../shared/ui/Icons";
 import { getGithubLoginUrl } from "../services/auth";
 
 type MyPageLoginGateProps = {
