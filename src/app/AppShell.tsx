@@ -160,7 +160,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <OssAppProvider value={contextValue}>
-      <Root className={`app-root font-sans antialiased flex flex-col selection:bg-[#d5e0f8] selection:text-[#18201d] ${view === "landing" ? "app-root-landing" : ""}`}>
+      <Root className={`app-root antialiased flex flex-col selection:bg-[#d5e0f8] selection:text-[#18201d] ${view === "landing" ? "app-root-landing" : ""}`}>
         {toast ? <div className="fixed bottom-6 right-6 z-50 bg-[#1f2933] text-white px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 border border-[#30363d] text-sm animate-fade-in"><Icons.Check className="text-[#3fb950] w-4 h-4" /><span>{toast}</span></div> : null}
 
         {view !== "landing" ? <header className={`app-header ${view === "share" ? "app-header-share" : ""}`}>

@@ -1,7 +1,3 @@
-* {
-  box-sizing: border-box;
-}
-
 /* Focused contribution portfolio */
 .contribution-dashboard { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding-bottom: 80px; }
 .contribution-heading { padding-top: 64px; }
@@ -561,22 +557,6 @@
   }
 }
 
-body {
-  margin: 0;
-  background: #f6f6f9;
-}
-
-button,
-a,
-input {
-  letter-spacing: 0;
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
 .app-root {
   --theme: #6673e8;
   --theme-dark: #505dcf;
@@ -590,7 +570,6 @@ a {
   min-height: 100vh;
   color: var(--ink);
   background: var(--page);
-  font-family: Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .app-root .rounded-md,
@@ -1165,10 +1144,6 @@ footer a {
 }
 
 /* Wanted-style directory layout */
-body {
-  background: #f7f8f9;
-}
-
 .app-root {
   --theme: #3f6fd9;
   --theme-dark: #3158b0;
@@ -2506,10 +2481,6 @@ footer {
 }
 
 /* Wanted-inspired application shell */
-body {
-  background: #ffffff;
-}
-
 .app-root {
   --theme: #171717;
   --theme-dark: #111111;

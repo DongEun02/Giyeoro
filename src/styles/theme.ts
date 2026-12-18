@@ -2,7 +2,8 @@
 export const theme = {
   fontFamily: {
     body: '"Noto Sans KR", sans-serif',
-    list: 'Inter, "Noto Sans KR", sans-serif'
+    list: 'Inter, "Noto Sans KR", sans-serif',
+    legacyBody: 'Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
   },
   colors: {
     background: { page: "#F7F8FA", surface: "#FFFFFF", subtle: "#F0F2F5" },
