@@ -1,16 +1,18 @@
+import { PrivacyArticle, PrivacyContent, PrivacyHeading } from "./PrivacyPage.styles";
+
 const CONTACT_EMAIL = "imde0205@gmail.com";
 
 export function PrivacyPage() {
   return (
-    <article className="privacy-page">
-      <header className="privacy-hero">
+    <PrivacyArticle>
+      <PrivacyHeading>
         <span>Privacy Policy</span>
         <h1>개인정보 처리방침</h1>
         <p>기여로는 서비스 제공에 필요한 최소한의 정보만 처리합니다.</p>
         <small>시행일: 2026년 9월 28일</small>
-      </header>
+      </PrivacyHeading>
 
-      <div className="privacy-content">
+      <PrivacyContent>
         <section>
           <h2>1. 수집하는 정보</h2>
           <p>GitHub 로그인과 서비스 이용 과정에서 다음 정보를 수집하거나 저장할 수 있습니다.</p>
@@ -51,14 +53,14 @@ export function PrivacyPage() {
         <section>
           <h2>6. 문의 및 권리 행사</h2>
           <p>개인정보 열람, 정정, 삭제 또는 처리와 관련된 문의는 아래 이메일로 보내주세요.</p>
-          <a className="privacy-contact" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </section>
 
         <section>
           <h2>7. 방침 변경</h2>
           <p>서비스 기능이나 관련 기준이 변경되면 이 방침도 수정될 수 있습니다. 중요한 변경 사항은 서비스 화면을 통해 안내합니다.</p>
         </section>
-      </div>
-    </article>
+      </PrivacyContent>
+    </PrivacyArticle>
   );
 }
