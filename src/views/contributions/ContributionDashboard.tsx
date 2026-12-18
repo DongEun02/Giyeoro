@@ -1,14 +1,14 @@
 import { useMemo, useState } from "react";
-import { BrandMark } from "../shared/ui/BrandMark";
-import { Icons } from "../shared/ui/Icons";
-import { getRepoVisual } from "../data/content";
-import type { WorkspaceItem } from "../services/userWorkspace";
-import type { AuthUser } from "../services/auth";
-import type { IgnoredPullRequest } from "../services/workspace";
-import { portfolioStatusFilters } from "../../shared/publicPortfolio";
-import type { PortfolioStatusFilter } from "../../shared/publicPortfolio";
+import { BrandMark } from "../../shared/ui/BrandMark";
+import { Icons } from "../../shared/ui/Icons";
+import { getRepoVisual } from "../../data/content";
+import type { WorkspaceItem } from "../../services/userWorkspace";
+import type { AuthUser } from "../../services/auth";
+import type { IgnoredPullRequest } from "../../services/workspace";
+import { portfolioStatusFilters } from "../../../shared/publicPortfolio";
+import type { PortfolioStatusFilter } from "../../../shared/publicPortfolio";
 
-type MyPageProps = {
+type ContributionDashboardProps = {
   user: AuthUser;
   items: Record<string, WorkspaceItem>;
   onOpenPortfolio: () => void;
@@ -94,11 +94,11 @@ const groupPullRequests = (items: Record<string, WorkspaceItem>, filter: PullReq
   ));
 };
 
-export const MyPage = ({ user, items, onOpenPortfolio, onSharePortfolio, portfolioCopied, portfolioShareLoading,
+export const ContributionDashboard = ({ user, items, onOpenPortfolio, onSharePortfolio, portfolioCopied, portfolioShareLoading,
   portfolioStatuses: shareStatuses, onPortfolioStatusesChange: setShareStatuses,
   pullRequestSyncLoading, pullRequestSyncProgress, pullRequestSyncError, pullRequestSyncedAt, pullRequestImportedCount,
   pullRequestScannedCount, pullRequestSyncTruncated, ignoredPullRequests, onPullRequestSync,
-  updatingRepository, onHideRepository, onRestoreRepository }: MyPageProps) => {
+  updatingRepository, onHideRepository, onRestoreRepository }: ContributionDashboardProps) => {
   const [expandedRepos, setExpandedRepos] = useState<Set<string>>(() => new Set());
   const [statusFilter, setStatusFilter] = useState<PullRequestFilter>("all");
   const [lastSharedStatuses, setLastSharedStatuses] = useState("");

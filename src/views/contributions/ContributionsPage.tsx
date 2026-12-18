@@ -2,13 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MyPage } from "../components/MyPage";
-import { MyPageLoginGate } from "../components/MyPageLoginGate";
-import { useOssApp } from "../app/OssAppContext";
-import type { IgnoredPullRequest, PullRequestSyncResult } from "../services/workspace";
-import { fetchIgnoredPullRequests, hideRemoteRepository, restoreIgnoredRepository } from "../services/workspace";
-import { createPublicPortfolioSnapshot } from "../services/publicPortfolio";
-import type { PortfolioStatusFilter } from "../../shared/publicPortfolio";
+import { ContributionDashboard } from "./ContributionDashboard";
+import { ContributionLoginGate } from "./ContributionLoginGate";
+import { useOssApp } from "../../app/OssAppContext";
+import type { IgnoredPullRequest, PullRequestSyncResult } from "../../services/workspace";
+import { fetchIgnoredPullRequests, hideRemoteRepository, restoreIgnoredRepository } from "../../services/workspace";
+import { createPublicPortfolioSnapshot } from "../../services/publicPortfolio";
+import type { PortfolioStatusFilter } from "../../../shared/publicPortfolio";
 
 const EMPTY_SYNC_RESULT = {
   syncedAt: "",
@@ -20,7 +20,7 @@ const EMPTY_SYNC_RESULT = {
   ignoredItems: [] as IgnoredPullRequest[]
 };
 
-export function WorkspacePage() {
+export function ContributionsPage() {
   const router = useRouter();
   const [pullRequestSyncLoading, setPullRequestSyncLoading] = useState(false);
   const [pullRequestSyncProgress, setPullRequestSyncProgress] = useState(0);
@@ -193,7 +193,7 @@ export function WorkspacePage() {
   };
 
   if (authLoading || !authUser) {
-    return <MyPageLoginGate loading={authLoading} />;
+    return <ContributionLoginGate loading={authLoading} />;
   }
 
   if (workspaceLoading) {
@@ -218,7 +218,7 @@ export function WorkspacePage() {
           </div>
         </div>
       )}
-      <MyPage
+      <ContributionDashboard
         user={authUser}
         items={trackedTasks}
         onOpenPortfolio={() => router.push(portfolioPath)}

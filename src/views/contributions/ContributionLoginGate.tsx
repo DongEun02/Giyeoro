@@ -1,11 +1,11 @@
-import { Icons } from "../shared/ui/Icons";
-import { getGithubLoginUrl } from "../services/auth";
+import { Icons } from "../../shared/ui/Icons";
+import { getGithubLoginUrl } from "../../services/auth";
 
-type MyPageLoginGateProps = {
+type ContributionLoginGateProps = {
   loading: boolean;
 };
 
-export function MyPageLoginGate({ loading }: MyPageLoginGateProps) {
+export function ContributionLoginGate({ loading }: ContributionLoginGateProps) {
   if (loading) {
     return (
       <div className="recommendation-status" role="status">
