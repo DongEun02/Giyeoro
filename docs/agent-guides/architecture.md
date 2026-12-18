@@ -5,11 +5,13 @@
 | 경로 | 역할 |
 | --- | --- |
 | `src/app/` | Next.js App Router 페이지·레이아웃·공통 클라이언트 셸·API Route Handlers |
-| `src/views/` | 현재 사용하는 랜딩·대시보드·포트폴리오·개인정보 화면 |
-| `src/styles/` | Figma 기반 Emotion 테마와 타입 |
+| `src/views/` | 랜딩·대시보드·포트폴리오·개인정보 화면과 해당 화면의 전용 스타일 |
+| `src/shared/ui/` | 여러 화면에서 사용하는 공용 UI |
+| `src/shared/layout/` | 앱 공통 헤더·푸터와 레이아웃 구성 요소 |
+| `src/styles/` | Figma 기반 Emotion 테마·타입과 전역 스타일 |
 | `server/routeAdapter.ts` | Nest 이전까지 기존 Node 핸들러를 Web Request/Response에 연결하는 임시 어댑터 |
 | `server/` | 인증, DB 접근, GitHub 연동과 서버 서비스 |
-| `shared/` | 프론트·서버가 공유하는 타입과 규칙 |
+| 루트 `shared/` | 프론트·서버가 공유하는 타입과 규칙 |
 | `database/migrations/` | PostgreSQL SQL 마이그레이션 |
 | `scripts/` | 마이그레이션, PR 복구, 저장소 카탈로그 관리 |
 | `vercel.json` | Next.js 프레임워크 지정과 응답 헤더 |
