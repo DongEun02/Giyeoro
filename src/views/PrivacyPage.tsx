@@ -2,7 +2,7 @@ const CONTACT_EMAIL = "imde0205@gmail.com";
 
 export function PrivacyPage() {
   return (
-    <article className="privacy-page animate-fade-in">
+    <article className="privacy-page">
       <header className="privacy-hero">
         <span>Privacy Policy</span>
         <h1>개인정보 처리방침</h1>

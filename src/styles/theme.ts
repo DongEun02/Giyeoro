@@ -39,6 +39,14 @@ export const theme = {
     brandGap: 9,
     compactBrandTextSize: 17,
     ink: "#171717",
+    selection: { background: "#d5e0f8", text: "#18201d" },
+    toast: {
+      background: "#1f2933",
+      border: "#30363d",
+      icon: "#3fb950",
+      paddingBlock: 10,
+      shadow: "0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1)"
+    },
     media: {
       inset: "@media (max-width: 1100px)",
       narrowAccount: "@media (max-width: 820px)",

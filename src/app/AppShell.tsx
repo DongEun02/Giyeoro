@@ -22,7 +22,39 @@ import { fetchWorkspaceItems, syncRemoteGithubPullRequests, syncWorkspaceItems }
 import { buildPortfolioPath, readPortfolioStatuses, savePortfolioStatuses } from "../services/portfolioPreferences";
 import type { PortfolioStatusFilter } from "../../shared/publicPortfolio";
 
-const Root = styled.div({ minHeight: "100vh" });
+const Root = styled.div(({ theme }) => ({
+  minHeight: "100vh",
+  display: "flex",
+  flexDirection: "column",
+  WebkitFontSmoothing: "antialiased",
+  MozOsxFontSmoothing: "grayscale",
+  "& ::selection": {
+    backgroundColor: theme.appShell.selection.background,
+    color: theme.appShell.selection.text
+  }
+}));
+
+const Main = styled.main({ flexGrow: 1 });
+
+const Toast = styled.div(({ theme }) => ({
+  position: "fixed",
+  insetBlockEnd: theme.spacing.px24,
+  insetInlineEnd: theme.spacing.px24,
+  zIndex: 50,
+  display: "flex",
+  alignItems: "center",
+  gap: theme.spacing.px8,
+  paddingBlock: theme.appShell.toast.paddingBlock,
+  paddingInline: theme.spacing.px16,
+  border: `1px solid ${theme.appShell.toast.border}`,
+  borderRadius: theme.radius.large,
+  backgroundColor: theme.appShell.toast.background,
+  color: theme.colors.text.inverse,
+  fontSize: theme.typography.body.fontSize,
+  lineHeight: "20px",
+  boxShadow: theme.appShell.toast.shadow,
+  "& svg": { color: theme.appShell.toast.icon }
+}));
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -159,8 +191,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <OssAppProvider value={contextValue}>
-      <Root className={`app-root antialiased flex flex-col selection:bg-[#d5e0f8] selection:text-[#18201d] ${view === "landing" ? "app-root-landing" : ""}`}>
-        {toast ? <div className="fixed bottom-6 right-6 z-50 bg-[#1f2933] text-white px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 border border-[#30363d] text-sm animate-fade-in"><Icons.Check className="text-[#3fb950] w-4 h-4" /><span>{toast}</span></div> : null}
+      <Root className={view === "landing" ? "app-root app-root-landing" : "app-root"}>
+        {toast ? <Toast role="status"><Icons.Check /><span>{toast}</span></Toast> : null}
 
         {view !== "landing" ? (
           <AppHeader
@@ -178,11 +210,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           />
         ) : null}
 
-        {view === "landing" ? (
-          <div className="app-main landing-main flex-grow">{children}</div>
-        ) : (
-          <main className="app-main flex-grow">{children}</main>
-        )}
+        <Main
+          as={view === "landing" ? "div" : "main"}
+          className={view === "landing" ? "app-main landing-main" : "app-main"}
+        >
+          {children}
+        </Main>
 
         {view === "contributions" || view === "privacy" ? <AppFooter /> : null}
       </Root>

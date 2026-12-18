@@ -139,7 +139,7 @@ export const MyPage = ({ user, items, onOpenPortfolio, onSharePortfolio, portfol
   });
 
   return (
-    <div className="mypage contribution-dashboard animate-fade-in">
+    <div className="mypage contribution-dashboard">
       <header className="mypage-heading contribution-heading">
         <span>My Contributions</span><h1>내 오픈소스 기여</h1>
         <p>흩어진 GitHub PR을 프로젝트별로 모으고, 하나의 링크로 공유하세요.</p>
@@ -149,7 +149,7 @@ export const MyPage = ({ user, items, onOpenPortfolio, onSharePortfolio, portfol
         <div className="mypage-pr-sync-copy"><span>GitHub Sync</span><h2 id="sync-title">스타 50개 이상인 프로젝트의 PR을 모아요</h2><p>공개된 외부 저장소의 열린 PR과 병합된 PR을 가져와 프로젝트별로 정리합니다. 프로젝트 하나를 통째로 숨길 수도 있어요.</p></div>
         <div className="mypage-pr-sync-actions">
           <div className="mypage-pr-sync-status" aria-live="polite"><span>{pullRequestSyncLoading ? `GitHub PR 자동 확인 중${pullRequestSyncProgress ? ` · 이번 방문 ${pullRequestSyncProgress}개 확인` : ""}` : `최근 동기화 ${syncedAtLabel}`}</span><small>저장된 PR {savedPullRequestCount}개{!pullRequestSyncLoading && pullRequestSyncedAt ? ` · 마지막 동기화: ${pullRequestScannedCount}개 확인, ${pullRequestImportedCount}개 새로 저장${pullRequestSyncTruncated ? " · 이어서 확인 가능" : ""}` : ""}</small></div>
-          <button type="button" onClick={onPullRequestSync} disabled={pullRequestSyncLoading}><Icons.Refresh className="w-4 h-4" />{pullRequestSyncLoading ? "확인 중" : pullRequestSyncError ? "다시 시도" : "지금 동기화"}</button>
+          <button type="button" onClick={onPullRequestSync} disabled={pullRequestSyncLoading}><Icons.Refresh />{pullRequestSyncLoading ? "확인 중" : pullRequestSyncError ? "다시 시도" : "지금 동기화"}</button>
         </div>
         {pullRequestSyncError ? <p className="mypage-pr-sync-error" role="alert">{pullRequestSyncError}</p> : null}
       </section>
@@ -188,10 +188,10 @@ export const MyPage = ({ user, items, onOpenPortfolio, onSharePortfolio, portfol
           {shareStatuses.length === 0 ? <small role="status">표시할 상태를 하나 이상 선택해 주세요.</small> : null}
           <div className="portfolio-share-controls">
             <button type="button" className="portfolio-display-preview" onClick={onOpenPortfolio} disabled={shareStatuses.length === 0}>
-              공개 화면 미리보기 <Icons.ArrowRight className="w-4 h-4" />
+              공개 화면 미리보기 <Icons.ArrowRight />
             </button>
             <button type="button" className="mypage-portfolio-share-button" onClick={() => { setLastSharedStatuses(shareStatusKey); onSharePortfolio(shareStatuses); }} disabled={portfolioShareLoading || shareStatuses.length === 0}>
-              {selectedPortfolioCopied ? <Icons.Check className="w-4 h-4" /> : <Icons.Clipboard className="w-4 h-4" />}
+              {selectedPortfolioCopied ? <Icons.Check /> : <Icons.Clipboard />}
               {portfolioShareLoading ? "공유본 만드는 중" : selectedPortfolioCopied ? "링크 복사됨" : "공유 링크 복사"}
             </button>
           </div>
@@ -213,10 +213,10 @@ export const MyPage = ({ user, items, onOpenPortfolio, onSharePortfolio, portfol
               <div className="contribution-project-diff" aria-label={`추가 ${project.additions.toLocaleString()}줄, 삭제 ${project.deletions.toLocaleString()}줄`}><span className="contribution-additions">+{project.additions.toLocaleString()}</span><span className="contribution-deletions">-{project.deletions.toLocaleString()}</span></div>
               <button type="button" className="contribution-hide-button" onClick={() => onHideRepository(project.repo)} disabled={!!updatingRepository}>{updatingRepository === project.repo ? "숨기는 중" : "프로젝트 숨기기"}</button>
             </header>
-            <div className="contribution-pr-list">{visibleItems.map(item => { const state = pullRequestState(item); return <a className="contribution-pr-row" key={item.id} href={item.url || undefined} target="_blank" rel="noopener noreferrer"><span className={`is-${state.toLowerCase()}`}>{state}</span><strong>{item.title}</strong><small>#{item.data?.number || ""} · {contributionDateFormatter.format(new Date(item.data?.mergedAt || item.data?.closedAt || item.updatedAt))}</small><Icons.ArrowRight className="w-4 h-4" /></a>; })}</div>
+            <div className="contribution-pr-list">{visibleItems.map(item => { const state = pullRequestState(item); return <a className="contribution-pr-row" key={item.id} href={item.url || undefined} target="_blank" rel="noopener noreferrer"><span className={`is-${state.toLowerCase()}`}>{state}</span><strong>{item.title}</strong><small>#{item.data?.number || ""} · {contributionDateFormatter.format(new Date(item.data?.mergedAt || item.data?.closedAt || item.updatedAt))}</small><Icons.ArrowRight /></a>; })}</div>
             {project.items.length > 3 ? <button type="button" className="contribution-expand-button" onClick={() => toggleExpanded(project.repo)}>{expanded ? "대표 PR만 보기" : `전체 PR ${project.items.length}개 보기`}</button> : null}
           </article>;
-        })}</div> : repositories.length > 0 ? <div className="mypage-empty"><Icons.GitPullRequest className="w-5 h-5" /><strong>해당 상태의 PR이 없습니다.</strong><p>다른 상태를 선택하거나 전체 PR을 확인해 보세요.</p><button type="button" onClick={() => setStatusFilter("all")}>전체 PR 보기</button></div> : <div className="mypage-empty"><Icons.GitPullRequest className="w-5 h-5" /><strong>아직 모은 PR이 없습니다.</strong><p>GitHub 동기화를 실행하면 프로젝트별 기여가 여기에 정리됩니다.</p><button type="button" onClick={onPullRequestSync}>GitHub PR 동기화</button></div>}
+        })}</div> : repositories.length > 0 ? <div className="mypage-empty"><Icons.GitPullRequest size={20} /><strong>해당 상태의 PR이 없습니다.</strong><p>다른 상태를 선택하거나 전체 PR을 확인해 보세요.</p><button type="button" onClick={() => setStatusFilter("all")}>전체 PR 보기</button></div> : <div className="mypage-empty"><Icons.GitPullRequest size={20} /><strong>아직 모은 PR이 없습니다.</strong><p>GitHub 동기화를 실행하면 프로젝트별 기여가 여기에 정리됩니다.</p><button type="button" onClick={onPullRequestSync}>GitHub PR 동기화</button></div>}
       </section>
 
       {ignoredRepositories.length > 0 ? <details className="contribution-hidden-projects"><summary>숨긴 프로젝트 {ignoredRepositories.length}개</summary><ul>{ignoredRepositories.map(project => <li key={project.repo}><div><strong>{project.repo}</strong><span>PR {project.count}개 숨김</span></div><button type="button" onClick={() => onRestoreRepository(project.repo)} disabled={!!updatingRepository}>{updatingRepository === project.repo ? "복구 중" : "다시 표시"}</button></li>)}</ul></details> : null}

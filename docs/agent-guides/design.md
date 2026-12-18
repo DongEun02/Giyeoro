@@ -17,5 +17,5 @@
 - Figma Foundations의 색상·간격·모서리·타이포그래피는 `src/styles/theme.ts`가 기준이다. Emotion의 `padding`·`margin`·`gap`에는 `theme.spacing.px24`처럼 대응하는 간격 토큰을 사용한다. 기존 프로젝트 리스트를 유지하는 별도 간격은 `theme.projectList`에 둔다.
 - `src/app/EmotionRegistry.tsx`가 요청별 cache와 useServerInsertedHTML을 연결한다. Emotion 사용 컴포넌트는 Client Component로 작성한다.
 - 앱 전체에 적용하는 기본 스타일은 `src/styles/GlobalStyles.tsx`에 두고 Emotion 테마 안에서 한 번 렌더링한다.
-- 랜딩과 공통 헤더·푸터에 Emotion을 적용했다. 공통 헤더와 푸터는 `src/components/layout/`에 둔다. 공통 UI는 `src/components/ui/`에, 랜딩 전용 섹션과 예시는 `src/views/landing/`에 둔다. 기존 CSS와 Tailwind 화면은 리디자인하면서 Emotion으로 교체한다.
+- 랜딩과 공통 헤더·푸터에 Emotion을 적용했다. 공통 헤더와 푸터는 `src/components/layout/`에 둔다. 공통 UI는 `src/components/ui/`에, 랜딩 전용 섹션과 예시는 `src/views/landing/`에 둔다. Tailwind 의존성을 제거했다. 남은 화면 스타일은 레거시 CSS를 사용한다.
 - Figma의 Noto Sans KR은 테마에 기록했지만 웹폰트 로딩·기존 화면 폰트 변경은 이번 작업 범위에 넣지 않았다.
