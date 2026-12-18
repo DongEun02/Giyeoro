@@ -2,13 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import styled from "@emotion/styled";
 import { Analytics } from "@vercel/analytics/react";
 import { OssAppProvider } from "./OssAppContext";
-import { BrandMark } from "../components/BrandMark";
-import { GitHubAuthControl } from "../components/GitHubAuthControl";
+import { AppHeader } from "../components/layout/AppHeader";
+import { AppFooter } from "../components/layout/AppFooter";
 import { Icons } from "../components/Icons";
 import { initializeAnalytics, trackAnalyticsEvent } from "../services/analytics";
 import { fetchAuthSession, getGithubLoginUrl, logoutGithub } from "../services/auth";
@@ -23,7 +22,39 @@ import { fetchWorkspaceItems, syncRemoteGithubPullRequests, syncWorkspaceItems }
 import { buildPortfolioPath, readPortfolioStatuses, savePortfolioStatuses } from "../services/portfolioPreferences";
 import type { PortfolioStatusFilter } from "../../shared/publicPortfolio";
 
-const Root = styled.div({ minHeight: "100vh" });
+const Root = styled.div(({ theme }) => ({
+  minHeight: "100vh",
+  display: "flex",
+  flexDirection: "column",
+  WebkitFontSmoothing: "antialiased",
+  MozOsxFontSmoothing: "grayscale",
+  "& ::selection": {
+    backgroundColor: theme.appShell.selection.background,
+    color: theme.appShell.selection.text
+  }
+}));
+
+const Main = styled.main({ flexGrow: 1 });
+
+const Toast = styled.div(({ theme }) => ({
+  position: "fixed",
+  insetBlockEnd: theme.spacing.px24,
+  insetInlineEnd: theme.spacing.px24,
+  zIndex: 50,
+  display: "flex",
+  alignItems: "center",
+  gap: theme.spacing.px8,
+  paddingBlock: theme.appShell.toast.paddingBlock,
+  paddingInline: theme.spacing.px16,
+  border: `1px solid ${theme.appShell.toast.border}`,
+  borderRadius: theme.radius.large,
+  backgroundColor: theme.appShell.toast.background,
+  color: theme.colors.text.inverse,
+  fontSize: theme.typography.body.fontSize,
+  lineHeight: "20px",
+  boxShadow: theme.appShell.toast.shadow,
+  "& svg": { color: theme.appShell.toast.icon }
+}));
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -160,22 +191,28 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <OssAppProvider value={contextValue}>
-      <Root className={`app-root font-sans antialiased flex flex-col selection:bg-[#d5e0f8] selection:text-[#18201d] ${view === "landing" ? "app-root-landing" : ""}`}>
-        {toast ? <div className="fixed bottom-6 right-6 z-50 bg-[#1f2933] text-white px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 border border-[#30363d] text-sm animate-fade-in"><Icons.Check className="text-[#3fb950] w-4 h-4" /><span>{toast}</span></div> : null}
+      <Root>
+        {toast ? <Toast role="status"><Icons.Check /><span>{toast}</span></Toast> : null}
 
-        {view !== "landing" ? <header className={`app-header ${view === "share" ? "app-header-share" : ""}`}>
-          <div className="app-header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
-            <button type="button" className="app-brand flex items-center gap-3" onClick={() => router.push("/")}><span className="brand-mark"><BrandMark /></span><span className="brand-name font-bold text-[#1f2933] text-sm tracking-tight">기여로</span></button>
-            {(view === "contributions" || view === "portfolio") && authUser ? <nav className="app-nav flex items-center gap-2" aria-label="주요 메뉴"><button type="button" onClick={() => router.push("/contributions")} className={`nav-button text-xs px-3 py-1.5 ${view === "contributions" ? "nav-button-active" : ""}`}>내 기여</button><button type="button" onClick={() => router.push(portfolioPath)} disabled={portfolioStatuses.length === 0} className={`nav-button text-xs px-3 py-1.5 ${view === "portfolio" ? "nav-button-active" : ""}`}>공개 페이지</button></nav> : null}
-            {view === "contributions" || view === "portfolio" ? <GitHubAuthControl user={authUser} loading={authLoading} loggingOut={authLogoutLoading} loginHref={getGithubLoginUrl(returnTo)} onLogin={() => trackAnalyticsEvent("login", { method: "github" })} onLogout={handleGithubLogout} /> : null}
-          </div>
-        </header> : null}
+        {view !== "landing" ? (
+          <AppHeader
+            view={view}
+            portfolioPath={portfolioPath}
+            canPreviewPortfolio={portfolioStatuses.length > 0}
+            auth={{
+              user: authUser,
+              loading: authLoading,
+              loggingOut: authLogoutLoading,
+              loginHref: getGithubLoginUrl(returnTo),
+              onLogin: () => trackAnalyticsEvent("login", { method: "github" }),
+              onLogout: handleGithubLogout
+            }}
+          />
+        ) : null}
 
-        <main className={`app-main flex-grow ${view === "landing" ? "landing-main" : ""}`}>
-          {children}
-        </main>
+        <Main as={view === "landing" ? "div" : "main"}>{children}</Main>
 
-        {view === "contributions" || view === "privacy" ? <footer className="app-footer"><div className="app-footer-inner"><div className="app-footer-top"><div className="app-footer-brand"><span className="brand-mark"><BrandMark /></span><strong>기여로</strong></div><div className="app-footer-links"><Link href="/contributions">내 기여</Link><Link href="/privacy">개인정보 처리방침</Link><a href="mailto:imde0205@gmail.com">문의하기</a></div></div><p>오픈소스 기여를 기록하는 가장 간단한 방법. © 2026 기여로</p></div></footer> : null}
+        {view === "contributions" || view === "privacy" ? <AppFooter /> : null}
       </Root>
       <Analytics />
     </OssAppProvider>

@@ -1,2 +1,2 @@
-import { LandingPage } from "../views/LandingPage";
+import { LandingPage } from "../views/landing/LandingPage";
 export default function Page() { return <LandingPage />; }

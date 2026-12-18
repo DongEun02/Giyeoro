@@ -33,5 +33,5 @@
 - React Router·Vite 진입점을 제거하고 기존 활성 URL을 App Router로 이전했다. 예전 이슈·번역 화면과 API 진입점은 이전하지 않았다. 미이전 API는 404다.
 - 서버 메타데이터는 페이지에서 생성한다. 기여·포트폴리오 데이터는 현재 클라이언트 요청 방식이며 로그인 후 목록 데이터 SSR은 후속 작업이다.
 - 인증·workspace API 경로, 세션 쿠키, 스냅샷·DB 계약은 유지한다. 기존 서버 서비스는 필요한 것부터 재사용하며 NestJS는 아직 도입하지 않았다.
-- Emotion SSR 레지스트리·테마만 구성했다. 기존 CSS·Tailwind는 사용자 합의에 따라 리디자인 전까지 임시 유지한다.
+- 1차 전환에서는 Emotion SSR 레지스트리와 테마를 구성했다. 후속 랜딩 작업에서 Tailwind와 레거시 전역 CSS를 제거했다.
 - 기존 서버의 .js ESM import를 유지하기 위해 Webpack의 extensionAlias를 사용한다. 실행 명령에 --webpack을 명시했다.

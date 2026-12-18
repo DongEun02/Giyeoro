@@ -71,7 +71,7 @@ export function PortfolioPage({ snapshot = false, login = "", snapshotId = "", s
   const repositories = useMemo(() => groupByRepository(portfolio?.items || []), [portfolio]);
 
   if (loading) return <div className="portfolio-state" role="status"><span className="recommendation-status-spinner" aria-hidden="true" /><strong>{snapshot ? "공유된 포트폴리오를 열고 있습니다." : "기여 포트폴리오를 불러오고 있습니다."}</strong></div>;
-  if (error || !portfolio) return <div className="portfolio-state portfolio-state-error"><Icons.Alert className="w-5 h-5" /><h1>포트폴리오를 표시할 수 없습니다.</h1><p>{error || "공개 포트폴리오를 찾지 못했습니다."}</p><Link href="/">기여로 홈으로 이동</Link></div>;
+  if (error || !portfolio) return <div className="portfolio-state portfolio-state-error"><Icons.Alert size={20} /><h1>포트폴리오를 표시할 수 없습니다.</h1><p>{error || "공개 포트폴리오를 찾지 못했습니다."}</p><Link href="/">기여로 홈으로 이동</Link></div>;
 
   const { profile, items } = portfolio;
   const totalAdditions = items.reduce((sum, item) => sum + (item.additions || 0), 0);
@@ -83,13 +83,13 @@ export function PortfolioPage({ snapshot = false, login = "", snapshotId = "", s
   });
 
   return (
-    <div className="portfolio-page portfolio-project-page animate-fade-in">
+    <div className="portfolio-page portfolio-project-page">
       <section className="portfolio-hero" aria-labelledby="portfolio-title">
         <div className="portfolio-profile">
           <a href={profile.profileUrl || undefined} target="_blank" rel="noreferrer" className="portfolio-avatar" aria-label={`${profile.login} GitHub 프로필 열기`}>
-            {profile.avatarUrl ? <img src={profile.avatarUrl} alt="" width="72" height="72" referrerPolicy="no-referrer" /> : <BrandMark />}
+            {profile.avatarUrl ? <img src={profile.avatarUrl} alt="" width="72" height="72" referrerPolicy="no-referrer" /> : <BrandMark size={72} />}
           </a>
-          <div><span>Open Source Contributions</span><h1 id="portfolio-title">{profile.name}의 오픈소스 기여</h1><a href={profile.profileUrl || undefined} target="_blank" rel="noreferrer">@{profile.login}<Icons.ArrowRight className="w-3.5 h-3.5" /></a></div>
+          <div><span>Open Source Contributions</span><h1 id="portfolio-title">{profile.name}의 오픈소스 기여</h1><a href={profile.profileUrl || undefined} target="_blank" rel="noreferrer">@{profile.login}<Icons.ArrowRight size={14} /></a></div>
         </div>
         <p className="portfolio-disclosure">{snapshot ? "공유 시점에 선택한 Pull Request를 그대로 보여주는 포트폴리오입니다." : "선택한 상태의 Pull Request를 프로젝트별로 정리했습니다."}</p>
       </section>
@@ -107,11 +107,11 @@ export function PortfolioPage({ snapshot = false, login = "", snapshotId = "", s
           const expanded = expandedRepos.has(project.repo);
           const visibleItems = expanded ? project.items : project.items.slice(0, 3);
           return <article className="portfolio-project-card" key={project.repo}>
-            <header><img src={project.avatarUrl || getRepoVisual(project.repo).image} alt="" referrerPolicy="no-referrer" /><div><span>{project.languages.join(" · ") || "Open Source"}</span><h3>{project.repo}</h3><p>{project.items.length}개의 PR · 변경 파일 {project.changedFiles}개 · 최근 {dateFormatter.format(new Date(project.latestAt))}</p></div><div className="portfolio-project-diff" aria-label={`추가 ${project.additions.toLocaleString()}줄, 삭제 ${project.deletions.toLocaleString()}줄`}><span className="portfolio-additions">+{project.additions.toLocaleString()}</span><span className="portfolio-deletions">-{project.deletions.toLocaleString()}</span></div></header>
-            <div className="portfolio-project-prs">{visibleItems.map(item => <a href={item.url || undefined} target="_blank" rel="noreferrer" key={item.id}><span className={`is-${item.state || "merged"}`}>{item.state === "open" ? "Open" : item.state === "closed" ? "Closed" : "Merged"}</span><strong>{item.title}</strong><small>#{item.number} · {dateFormatter.format(new Date(item.completedAt))}</small><Icons.ArrowRight className="w-4 h-4" /></a>)}</div>
+            <header><img src={project.avatarUrl || getRepoVisual(project.repo).image} alt="" width="52" height="52" referrerPolicy="no-referrer" /><div><span>{project.languages.join(" · ") || "Open Source"}</span><h3>{project.repo}</h3><p>{project.items.length}개의 PR · 변경 파일 {project.changedFiles}개 · 최근 {dateFormatter.format(new Date(project.latestAt))}</p></div><div className="portfolio-project-diff" aria-label={`추가 ${project.additions.toLocaleString()}줄, 삭제 ${project.deletions.toLocaleString()}줄`}><span className="portfolio-additions">+{project.additions.toLocaleString()}</span><span className="portfolio-deletions">-{project.deletions.toLocaleString()}</span></div></header>
+            <div className="portfolio-project-prs">{visibleItems.map(item => <a href={item.url || undefined} target="_blank" rel="noreferrer" key={item.id}><span className={`is-${item.state || "merged"}`}>{item.state === "open" ? "Open" : item.state === "closed" ? "Closed" : "Merged"}</span><strong>{item.title}</strong><small>#{item.number} · {dateFormatter.format(new Date(item.completedAt))}</small><Icons.ArrowRight /></a>)}</div>
             {project.items.length > 3 ? <button type="button" onClick={() => toggleRepository(project.repo)}>{expanded ? "대표 PR만 보기" : `전체 PR ${project.items.length}개 보기`}</button> : null}
           </article>;
-        })}</div> : <div className="portfolio-empty"><Icons.GitPullRequest className="w-5 h-5" /><strong>{snapshot ? "공유된 PR이 없습니다." : "선택한 상태의 PR이 없습니다."}</strong><p>{snapshot ? "공유 시점에 선택한 상태의 PR이 없습니다." : "내 기여에서 포트폴리오에 표시할 PR 상태를 변경해 보세요."}</p></div>}
+        })}</div> : <div className="portfolio-empty"><Icons.GitPullRequest size={20} /><strong>{snapshot ? "공유된 PR이 없습니다." : "선택한 상태의 PR이 없습니다."}</strong><p>{snapshot ? "공유 시점에 선택한 상태의 PR이 없습니다." : "내 기여에서 포트폴리오에 표시할 PR 상태를 변경해 보세요."}</p></div>}
       </section>
     </div>
   );

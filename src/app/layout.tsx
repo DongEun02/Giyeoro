@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { AppShell } from "./AppShell";
 import { EmotionRegistry } from "./EmotionRegistry";
 import { getPageMetadata } from "../services/seo";
-import "../styles.css";
 
 export const metadata = {
   ...getPageMetadata("/"),
