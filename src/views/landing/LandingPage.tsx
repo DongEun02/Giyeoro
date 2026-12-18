@@ -54,8 +54,12 @@ const Footer = styled.footer(({ theme }) => ({
   flexWrap: "wrap",
   gap: theme.spacing.px16,
   paddingBlock: theme.spacing.px32,
+  backgroundColor: theme.colors.background.surface,
+  borderTopColor: theme.appShell.footer.border,
   color: theme.colors.text.tertiary,
   "& nav": { display: "flex", gap: theme.spacing.px24 },
+  "& > span": { color: theme.appShell.footer.color },
+  "& a": { color: theme.appShell.footer.link },
   "& a:hover": { textDecoration: "underline" },
   "@media (max-width: 767px)": { flexDirection: "column" }
 }));
