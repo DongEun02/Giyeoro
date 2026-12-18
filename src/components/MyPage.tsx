@@ -157,7 +157,7 @@ export const MyPage = ({ user, items, onOpenPortfolio, onSharePortfolio, portfol
       <section className="contribution-dashboard-summary" aria-label="포트폴리오 요약">
         <div className="mypage-profile">
           <a href={user.profileUrl} target="_blank" rel="noreferrer" className="mypage-profile-mark" aria-label={`${user.login} GitHub 프로필 열기`}>
-            {user.avatarUrl ? <img src={user.avatarUrl} alt="" width="42" height="42" referrerPolicy="no-referrer" /> : <BrandMark />}
+            {user.avatarUrl ? <img src={user.avatarUrl} alt="" width="42" height="42" referrerPolicy="no-referrer" /> : <BrandMark size={42} />}
           </a>
           <div><strong>{user.name}</strong><span>@{user.login}</span></div>
         </div>
@@ -208,7 +208,7 @@ export const MyPage = ({ user, items, onOpenPortfolio, onSharePortfolio, portfol
           const visibleItems = expanded ? project.items : project.items.slice(0, 3);
           return <article className="contribution-project-card" key={project.repo}>
             <header>
-              <img src={project.avatarUrl || getRepoVisual(project.repo).image} alt="" referrerPolicy="no-referrer" />
+              <img src={project.avatarUrl || getRepoVisual(project.repo).image} alt="" width="52" height="52" referrerPolicy="no-referrer" />
               <div className="contribution-project-title"><span>{project.languageTags.join(" · ") || "Open Source"}</span><h3>{project.repo}</h3><p>★ {project.repositoryStars.toLocaleString()} · {project.mergedCount}개 병합 · {project.openCount}개 진행 중{project.closedCount ? ` · ${project.closedCount}개 닫힘` : ""} · 변경 파일 {project.changedFiles}개</p></div>
               <div className="contribution-project-diff" aria-label={`추가 ${project.additions.toLocaleString()}줄, 삭제 ${project.deletions.toLocaleString()}줄`}><span className="contribution-additions">+{project.additions.toLocaleString()}</span><span className="contribution-deletions">-{project.deletions.toLocaleString()}</span></div>
               <button type="button" className="contribution-hide-button" onClick={() => onHideRepository(project.repo)} disabled={!!updatingRepository}>{updatingRepository === project.repo ? "숨기는 중" : "프로젝트 숨기기"}</button>

@@ -191,7 +191,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <OssAppProvider value={contextValue}>
-      <Root className={view === "landing" ? "app-root app-root-landing" : "app-root"}>
+      <Root>
         {toast ? <Toast role="status"><Icons.Check /><span>{toast}</span></Toast> : null}
 
         {view !== "landing" ? (
@@ -210,12 +210,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           />
         ) : null}
 
-        <Main
-          as={view === "landing" ? "div" : "main"}
-          className={view === "landing" ? "app-main landing-main" : "app-main"}
-        >
-          {children}
-        </Main>
+        <Main as={view === "landing" ? "div" : "main"}>{children}</Main>
 
         {view === "contributions" || view === "privacy" ? <AppFooter /> : null}
       </Root>

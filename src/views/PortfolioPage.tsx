@@ -87,7 +87,7 @@ export function PortfolioPage({ snapshot = false, login = "", snapshotId = "", s
       <section className="portfolio-hero" aria-labelledby="portfolio-title">
         <div className="portfolio-profile">
           <a href={profile.profileUrl || undefined} target="_blank" rel="noreferrer" className="portfolio-avatar" aria-label={`${profile.login} GitHub 프로필 열기`}>
-            {profile.avatarUrl ? <img src={profile.avatarUrl} alt="" width="72" height="72" referrerPolicy="no-referrer" /> : <BrandMark />}
+            {profile.avatarUrl ? <img src={profile.avatarUrl} alt="" width="72" height="72" referrerPolicy="no-referrer" /> : <BrandMark size={72} />}
           </a>
           <div><span>Open Source Contributions</span><h1 id="portfolio-title">{profile.name}의 오픈소스 기여</h1><a href={profile.profileUrl || undefined} target="_blank" rel="noreferrer">@{profile.login}<Icons.ArrowRight size={14} /></a></div>
         </div>
@@ -107,7 +107,7 @@ export function PortfolioPage({ snapshot = false, login = "", snapshotId = "", s
           const expanded = expandedRepos.has(project.repo);
           const visibleItems = expanded ? project.items : project.items.slice(0, 3);
           return <article className="portfolio-project-card" key={project.repo}>
-            <header><img src={project.avatarUrl || getRepoVisual(project.repo).image} alt="" referrerPolicy="no-referrer" /><div><span>{project.languages.join(" · ") || "Open Source"}</span><h3>{project.repo}</h3><p>{project.items.length}개의 PR · 변경 파일 {project.changedFiles}개 · 최근 {dateFormatter.format(new Date(project.latestAt))}</p></div><div className="portfolio-project-diff" aria-label={`추가 ${project.additions.toLocaleString()}줄, 삭제 ${project.deletions.toLocaleString()}줄`}><span className="portfolio-additions">+{project.additions.toLocaleString()}</span><span className="portfolio-deletions">-{project.deletions.toLocaleString()}</span></div></header>
+            <header><img src={project.avatarUrl || getRepoVisual(project.repo).image} alt="" width="52" height="52" referrerPolicy="no-referrer" /><div><span>{project.languages.join(" · ") || "Open Source"}</span><h3>{project.repo}</h3><p>{project.items.length}개의 PR · 변경 파일 {project.changedFiles}개 · 최근 {dateFormatter.format(new Date(project.latestAt))}</p></div><div className="portfolio-project-diff" aria-label={`추가 ${project.additions.toLocaleString()}줄, 삭제 ${project.deletions.toLocaleString()}줄`}><span className="portfolio-additions">+{project.additions.toLocaleString()}</span><span className="portfolio-deletions">-{project.deletions.toLocaleString()}</span></div></header>
             <div className="portfolio-project-prs">{visibleItems.map(item => <a href={item.url || undefined} target="_blank" rel="noreferrer" key={item.id}><span className={`is-${item.state || "merged"}`}>{item.state === "open" ? "Open" : item.state === "closed" ? "Closed" : "Merged"}</span><strong>{item.title}</strong><small>#{item.number} · {dateFormatter.format(new Date(item.completedAt))}</small><Icons.ArrowRight /></a>)}</div>
             {project.items.length > 3 ? <button type="button" onClick={() => toggleRepository(project.repo)}>{expanded ? "대표 PR만 보기" : `전체 PR ${project.items.length}개 보기`}</button> : null}
           </article>;
