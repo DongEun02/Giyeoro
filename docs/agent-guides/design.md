@@ -17,5 +17,5 @@
 - Figma Foundations의 색상·간격·모서리·타이포그래피는 `src/styles/theme.ts`가 기준이다. Emotion의 `padding`·`margin`·`gap`에는 `theme.spacing.px24`처럼 대응하는 간격 토큰을 사용한다. 기존 프로젝트 리스트를 유지하는 별도 간격은 `theme.projectList`에 둔다.
 - `src/app/EmotionRegistry.tsx`가 요청별 cache와 useServerInsertedHTML을 연결한다. Emotion 사용 컴포넌트는 Client Component로 작성한다.
 - 앱 전체에 적용하는 기본 스타일은 `src/styles/GlobalStyles.tsx`에 두고 Emotion 테마 안에서 한 번 렌더링한다.
-- 랜딩과 공통 헤더·푸터에 Emotion을 적용했다. 공용 버튼·아이콘·브랜드는 `src/shared/ui/`에, 헤더·푸터와 헤더의 계정 컨트롤은 `src/shared/layout/`에 둔다. 화면 전용 컴포넌트와 스타일 파일은 해당 화면 폴더에 함께 둔다. 랜딩은 `src/views/landing/`, 기여 화면은 `src/views/contributions/`를 사용한다. 포트폴리오·개인정보 화면은 새 시안 적용 전까지 전역 기본 스타일로 표시한다.
+- 랜딩과 공통 헤더·푸터에 Emotion을 적용했다. 공용 버튼·아이콘·브랜드는 `src/shared/ui/`에, 헤더·푸터와 헤더의 계정 컨트롤은 `src/shared/layout/`에 둔다. 화면 전용 컴포넌트와 스타일 파일은 해당 화면 폴더에 함께 둔다. 랜딩은 `src/views/landing/`, 기여 화면은 `src/views/contributions/`를 사용한다. 포트폴리오·공유 화면의 기존 배치는 `PortfolioPage.styles.ts`, 개인정보 화면은 `PrivacyPage.styles.ts`에서 관리한다.
 - Figma의 Noto Sans KR은 테마에 기록했지만 웹폰트 로딩·기존 화면 폰트 변경은 이번 작업 범위에 넣지 않았다.
