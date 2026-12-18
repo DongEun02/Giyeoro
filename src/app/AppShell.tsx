@@ -171,9 +171,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header> : null}
 
-        <main className={`app-main flex-grow ${view === "landing" ? "landing-main" : ""}`}>
-          {children}
-        </main>
+        {view === "landing" ? (
+          <div className="app-main landing-main flex-grow">{children}</div>
+        ) : (
+          <main className="app-main flex-grow">{children}</main>
+        )}
 
         {view === "contributions" || view === "privacy" ? <footer className="app-footer"><div className="app-footer-inner"><div className="app-footer-top"><div className="app-footer-brand"><span className="brand-mark"><BrandMark /></span><strong>기여로</strong></div><div className="app-footer-links"><Link href="/contributions">내 기여</Link><Link href="/privacy">개인정보 처리방침</Link><a href="mailto:imde0205@gmail.com">문의하기</a></div></div><p>오픈소스 기여를 기록하는 가장 간단한 방법. © 2026 기여로</p></div></footer> : null}
       </Root>

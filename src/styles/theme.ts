@@ -11,7 +11,26 @@ export const theme = {
     action: { primary: "#243B5A", hover: "#172A43", selected: "#F0F3F8", selectedText: "#243B5A" },
     status: { merged: "#8250DF", open: "#1A7F37", closed: "#CF222E" }
   },
-  spacing: [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80],
+  spacing: {
+    none: 0,
+    px4: 4,
+    px8: 8,
+    px12: 12,
+    px16: 16,
+    px20: 20,
+    px24: 24,
+    px32: 32,
+    px40: 40,
+    px48: 48,
+    px64: 64,
+    px80: 80
+  },
+  // Figma preserves the existing project list's spacing in its preview.
+  projectList: {
+    padding: 18,
+    pullRequestPaddingBlock: 13,
+    hideActionPaddingInline: 11
+  },
   radius: { none: 0, small: 4, medium: 8, large: 12, card: 16, pill: 999 },
   typography: {
     hero: { fontSize: 64, lineHeight: "80px", fontWeight: 700 },

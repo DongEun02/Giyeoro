@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/Brand" clip-path="url(#clip0_0_373)">
+<path id="Vector" d="M24 0H8C3.58172 0 0 3.58172 0 8V24C0 28.4183 3.58172 32 8 32H24C28.4183 32 32 28.4183 32 24V8C32 3.58172 28.4183 0 24 0Z" fill="#171717"/>
+<path id="Vector_2" d="M9.5 8V16.2C9.5 20.5 13 24 17.3 24H23M9.5 14.5H15.7C19.7 14.5 23 11.2 23 7.2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_3" d="M9.5 9.3C10.7703 9.3 11.8 8.27026 11.8 7C11.8 5.72975 10.7703 4.7 9.5 4.7C8.22975 4.7 7.2 5.72975 7.2 7C7.2 8.27026 8.22975 9.3 9.5 9.3Z" fill="#FF765F"/>
+<path id="Vector_4" d="M23 9.3C24.2703 9.3 25.3 8.27026 25.3 7C25.3 5.72975 24.2703 4.7 23 4.7C21.7297 4.7 20.7 5.72975 20.7 7C20.7 8.27026 21.7297 9.3 23 9.3Z" fill="#53B88A"/>
+<path id="Vector_5" d="M23 26.3C24.2703 26.3 25.3 25.2703 25.3 24C25.3 22.7297 24.2703 21.7 23 21.7C21.7297 21.7 20.7 22.7297 20.7 24C20.7 25.2703 21.7297 26.3 23 26.3Z" fill="#8C72C5"/>
+</g>
+<defs>
+<clipPath id="clip0_0_373">
+<rect width="32" height="32" fill="white"/>
+</clipPath>
+</defs>
+</svg>
