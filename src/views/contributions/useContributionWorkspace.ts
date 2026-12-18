@@ -1,81 +1,55 @@
-"use client";
-
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import { MyPage } from "../components/MyPage";
-import { MyPageLoginGate } from "../components/MyPageLoginGate";
-import { useOssApp } from "../app/OssAppContext";
-import type { IgnoredPullRequest, PullRequestSyncResult } from "../services/workspace";
-import { fetchIgnoredPullRequests, hideRemoteRepository, restoreIgnoredRepository } from "../services/workspace";
-import { createPublicPortfolioSnapshot } from "../services/publicPortfolio";
-import type { PortfolioStatusFilter } from "../../shared/publicPortfolio";
+import { useOssApp } from "../../app/OssAppContext";
+import {
+  fetchIgnoredPullRequests, hideRemoteRepository, restoreIgnoredRepository,
+  type IgnoredPullRequest, type PullRequestSyncResult
+} from "../../services/workspace";
 
-const EMPTY_SYNC_RESULT = {
-  syncedAt: "",
-  importedCount: 0,
-  updatedCount: 0,
-  scannedCount: 0,
-  minimumStars: 50,
-  truncated: false,
-  ignoredItems: [] as IgnoredPullRequest[]
+type SyncResult = Pick<PullRequestSyncResult, "syncedAt" | "importedCount" | "scannedCount" | "truncated">;
+
+export type ContributionSync = {
+  loading: boolean;
+  progress: number;
+  error: string;
+  lastResult: SyncResult;
+  run: () => void;
 };
 
-export function WorkspacePage() {
-  const router = useRouter();
+export type RepositoryVisibility = {
+  ignoredPullRequests: IgnoredPullRequest[];
+  pendingRepository: string;
+  hide: (repo: string) => void;
+  restore: (repo: string) => void;
+};
+
+const EMPTY_SYNC_RESULT: SyncResult = {
+  syncedAt: "",
+  importedCount: 0,
+  scannedCount: 0,
+  truncated: false
+};
+
+export function useContributionWorkspace() {
+  const { authUser, authLoading, workspaceLoading, syncGithubPullRequests, refreshWorkspaceItems, triggerToast } = useOssApp();
   const [pullRequestSyncLoading, setPullRequestSyncLoading] = useState(false);
   const [pullRequestSyncProgress, setPullRequestSyncProgress] = useState(0);
   const [pullRequestSyncError, setPullRequestSyncError] = useState("");
-  const [pullRequestSyncResult, setPullRequestSyncResult] = useState(() => EMPTY_SYNC_RESULT);
+  const [pullRequestSyncResult, setPullRequestSyncResult] = useState(EMPTY_SYNC_RESULT);
   const [updatingRepository, setUpdatingRepository] = useState("");
   const [ignoredPullRequests, setIgnoredPullRequests] = useState<IgnoredPullRequest[]>([]);
   const ignoredRequestVersion = useRef(0);
-  const [portfolioCopied, setPortfolioCopied] = useState(false);
-  const [portfolioShareLoading, setPortfolioShareLoading] = useState(false);
-  const {
-    authUser,
-    authLoading,
-    workspaceLoading,
-    workspaceError,
-    trackedTasks,
-    syncGithubPullRequests,
-    refreshWorkspaceItems,
-    portfolioStatuses,
-    setPortfolioStatuses,
-    portfolioPath,
-    triggerToast
-  } = useOssApp();
   const syncGithubPullRequestsRef = useRef(syncGithubPullRequests);
   const triggerToastRef = useRef(triggerToast);
   const syncControllerRef = useRef<AbortController | null>(null);
   syncGithubPullRequestsRef.current = syncGithubPullRequests;
   triggerToastRef.current = triggerToast;
 
-  const handlePortfolioShare = async (statuses: PortfolioStatusFilter[]) => {
-    if (portfolioShareLoading) return;
-    setPortfolioShareLoading(true);
-    setPortfolioCopied(false);
-    try {
-      const snapshotId = await createPublicPortfolioSnapshot(statuses);
-      const shareUrl = new URL(`/share/${encodeURIComponent(snapshotId)}`, window.location.origin).toString();
-      await navigator.clipboard.writeText(shareUrl);
-      setPortfolioCopied(true);
-      triggerToast("현재 포트폴리오를 공유본으로 저장하고 링크를 복사했습니다.");
-    } catch (error) {
-      triggerToast(error instanceof Error ? error.message : "공유 링크를 만들지 못했습니다.");
-    } finally {
-      setPortfolioShareLoading(false);
-    }
-  };
-
   const applySyncResult = useCallback((result: PullRequestSyncResult) => {
     setPullRequestSyncResult({
       syncedAt: result.syncedAt,
       importedCount: result.importedCount,
-      updatedCount: result.updatedCount,
       scannedCount: result.scannedCount,
-      minimumStars: result.minimumStars,
-      truncated: result.truncated,
-      ignoredItems: result.ignoredItems
+      truncated: result.truncated
     });
   }, []);
 
@@ -192,54 +166,20 @@ export function WorkspacePage() {
     }
   };
 
-  if (authLoading || !authUser) {
-    return <MyPageLoginGate loading={authLoading} />;
-  }
+  const sync: ContributionSync = {
+    loading: pullRequestSyncLoading,
+    progress: pullRequestSyncProgress,
+    error: pullRequestSyncError,
+    lastResult: pullRequestSyncResult,
+    run: () => runPullRequestSync(!pullRequestSyncResult.truncated, true)
+  };
 
-  if (workspaceLoading) {
-    return (
-      <div className="recommendation-status" role="status">
-        <span className="recommendation-status-spinner" aria-hidden="true" />
-        <div>
-          <strong>내 작업 목록을 불러오고 있습니다.</strong>
-          <span>저장된 관심 이슈와 진행 상태를 동기화하고 있어요.</span>
-        </div>
-      </div>
-    );
-  }
+  const visibility: RepositoryVisibility = {
+    ignoredPullRequests,
+    pendingRepository: updatingRepository,
+    hide: handleHideRepository,
+    restore: handleRestoreRepository
+  };
 
-  return (
-    <>
-      {workspaceError && (
-        <div className="recommendation-status recommendation-status-error" role="alert">
-          <div>
-            <strong>작업 목록을 동기화하지 못했습니다.</strong>
-            <span>{workspaceError}</span>
-          </div>
-        </div>
-      )}
-      <MyPage
-        user={authUser}
-        items={trackedTasks}
-        onOpenPortfolio={() => router.push(portfolioPath)}
-        onSharePortfolio={handlePortfolioShare}
-        portfolioStatuses={portfolioStatuses}
-        onPortfolioStatusesChange={setPortfolioStatuses}
-        portfolioCopied={portfolioCopied}
-        portfolioShareLoading={portfolioShareLoading}
-        pullRequestSyncLoading={pullRequestSyncLoading}
-        pullRequestSyncProgress={pullRequestSyncProgress}
-        pullRequestSyncError={pullRequestSyncError}
-        pullRequestSyncedAt={pullRequestSyncResult.syncedAt}
-        pullRequestImportedCount={pullRequestSyncResult.importedCount}
-        pullRequestScannedCount={pullRequestSyncResult.scannedCount}
-        pullRequestSyncTruncated={pullRequestSyncResult.truncated}
-        ignoredPullRequests={ignoredPullRequests}
-        onPullRequestSync={() => runPullRequestSync(!pullRequestSyncResult.truncated, true)}
-        updatingRepository={updatingRepository}
-        onHideRepository={handleHideRepository}
-        onRestoreRepository={handleRestoreRepository}
-      />
-    </>
-  );
+  return { sync, visibility };
 }

@@ -1,9 +1,9 @@
 "use client";
 
 import styled from "@emotion/styled";
-import { Icons } from "./Icons";
-import type { AuthUser } from "../services/auth";
-import type { GiyeoroTheme } from "../styles/theme";
+import { Icons } from "../ui/Icons";
+import type { AuthUser } from "../../services/auth";
+import type { GiyeoroTheme } from "../../styles/theme";
 
 type GitHubAuthControlProps = {
   user: AuthUser | null;

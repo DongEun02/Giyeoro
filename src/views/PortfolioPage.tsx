@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { BrandMark } from "../components/BrandMark";
-import { Icons } from "../components/Icons";
+import { BrandMark } from "../shared/ui/BrandMark";
+import { Icons } from "../shared/ui/Icons";
 import { getRepoVisual } from "../data/content";
 import { fetchPublicPortfolio, fetchPublicPortfolioSnapshot } from "../services/publicPortfolio";
 import type { PublicPortfolio, PublicPortfolioItem } from "../services/publicPortfolio";

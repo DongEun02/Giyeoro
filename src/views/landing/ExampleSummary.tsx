@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "@emotion/styled";
-import { ActionButton } from "../../components/ui/Action";
+import { ActionButton } from "../../shared/ui/Action";
 
 const totals = [
   { label: "프로젝트", value: 4 },

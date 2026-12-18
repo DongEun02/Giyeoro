@@ -3,7 +3,7 @@
 import type { ComponentProps } from "react";
 import { useRouter } from "next/navigation";
 import styled from "@emotion/styled";
-import { GitHubAuthControl } from "../GitHubAuthControl";
+import { GitHubAuthControl } from "./GitHubAuthControl";
 import { ShellBrandMark, ShellContainer } from "./ShellElements";
 
 type AppHeaderProps = {

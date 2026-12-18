@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "@emotion/styled";
-import { ActionLink } from "../../components/ui/Action";
+import { ActionLink } from "../../shared/ui/Action";
 
 const StartLink = styled(ActionLink)({
   "@media (max-width: 767px)": { width: "100%" }
