@@ -46,6 +46,17 @@ npm run dev
 
 브라우저에서 `http://127.0.0.1:5173`을 엽니다. `npm run build`로 타입 검사와 프로덕션 빌드를, `npm run start`로 프로덕션 서버를 실행합니다. `npm test`는 기존 테스트를 실행합니다. 개발 DB 초기 설정이 필요한 경우에만 연결 대상을 확인하고 `npm run db:migrate`를 실행합니다.
 
+## NestJS API 로컬 실행
+
+저장소 루트에서 `npm ci`를 실행한 뒤 아래 명령으로 `apps/api`를 시작합니다. 로컬 개발에는 Node.js 24 LTS를 권장합니다.
+
+```bash
+npm run dev:api
+curl http://127.0.0.1:3001/health
+```
+
+`GET /health`는 `200 OK`와 `{"status":"ok"}`를 반환합니다. 기본 주소는 `127.0.0.1:3001`이며, 실행 환경에서 `HOST`와 `PORT`를 지정할 수 있습니다. 빌드한 서버는 `npm run build:api` 후 `npm run start:api`로 실행합니다. 인증과 기여 API는 현재 Next.js Route Handler에서 처리합니다.
+
 ## 누락된 기여 복구
 
 이전 숨김 해제 오류로 사라진 PR은 계정별로 복구할 수 있습니다. 실행 전 환경 변수의 DB가 복구 대상 환경인지 확인합니다.

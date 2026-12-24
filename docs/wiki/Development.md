@@ -12,6 +12,10 @@ npm run dev
 로컬 주소는 `http://127.0.0.1:5173`, OAuth callback은 `/api/auth/github/callback`입니다.
 DB 초기 설정이 필요한 경우에만 실제 대상이 개발 DB인지 확인하고 마이그레이션을 수행합니다.
 
+## NestJS 로컬 실행
+
+저장소 루트에서 `npm run dev:api`로 시작합니다. 기본 주소는 `http://127.0.0.1:3001`이며 `GET /health`로 서버 응답을 확인할 수 있습니다. 빌드한 서버는 `npm run build:api` 후 `npm run start:api`로 실행합니다.
+
 ## 브랜치와 PR
 
 ```text
@@ -42,4 +46,4 @@ feat/* · fix/* · refactor/* · chore/*
 | E2E | Playwright | 브라우저 → API → 개발 DB의 핵심 여정 |
 
 도구 설정은 완료했지만 새 테스트 코드는 컴포넌트 개편 후 작성합니다. 기존 회귀 시나리오를 유지하며 이전합니다.
-사용자 관점의 결과를 검증하고 운영 DB에 쓰지 않습니다. `npm run start`로 Next.js 프로덕션 서버를 실행합니다. NestJS는 아직 도입 전입니다.
+사용자 관점의 결과를 검증하고 운영 DB에 쓰지 않습니다. `npm run start`로 Next.js 프로덕션 서버를 실행합니다.

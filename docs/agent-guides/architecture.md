@@ -12,12 +12,14 @@
 | `apps/web/server/routeAdapter.ts` | Nest 이전까지 기존 Node 핸들러를 Web Request/Response에 연결하는 임시 어댑터 |
 | `apps/web/server/` | 인증, DB 접근, GitHub 연동과 서버 서비스 |
 | `apps/web/shared/` | 프론트·서버가 공유하는 타입과 규칙 |
+| `apps/api/src/` | NestJS 서버 진입점, 루트 모듈과 `GET /health` |
 | `database/migrations/` | PostgreSQL SQL 마이그레이션 |
 | `apps/web/scripts/` | DB 마이그레이션 실행, PR 복구, 저장소 카탈로그 관리 |
 | 루트 `scripts/` | GitHub Wiki 동기화 자동화 |
 | `apps/web/vercel.json` | Next.js 프레임워크 지정과 응답 헤더 |
 
-- 루트 `package.json`에서 npm workspace를 구성하고 웹 명령을 `apps/web`으로 전달한다. lockfile은 루트에 둔다.
+- 루트 `package.json`은 `apps/web`과 `apps/api`를 npm workspace로 관리한다. lockfile은 루트에 둔다.
+- NestJS는 로컬에서 `127.0.0.1:3001`로 기동하며, `GET /health`로 응답을 확인한다. 기존 서비스 API는 Next.js Route Handler가 제공한다.
 - 이 구조를 Vercel에 배포할 때 프로젝트의 Root Directory를 `apps/web`으로 설정한다.
 - 현재 DB 접근은 Drizzle과 `pg`를 사용한다. 스키마는 SQL 마이그레이션과 실제 쿼리를 함께 확인한다.
 - `/api/workspace`는 `operation` 파라미터로 기여 목록, 동기화, PR 조회, 포트폴리오 미리보기, 공유 스냅샷 기능을 분기한다.
@@ -37,6 +39,6 @@
 
 - React Router·Vite 진입점을 제거하고 기존 활성 URL을 App Router로 이전했다. 예전 이슈·번역 화면과 API 진입점은 이전하지 않았다. 미이전 API는 404다.
 - 서버 메타데이터는 페이지에서 생성한다. 기여·포트폴리오 데이터는 현재 클라이언트 요청 방식이며 로그인 후 목록 데이터 SSR은 후속 작업이다.
-- 인증·workspace API 경로, 세션 쿠키, 스냅샷·DB 계약은 유지한다. 기존 서버 서비스는 필요한 것부터 재사용하며 NestJS는 아직 도입하지 않았다.
+- 인증·workspace API 경로, 세션 쿠키, 스냅샷·DB 계약은 유지한다. 기존 서버 서비스는 기능을 이전할 때 필요한 것부터 재사용한다.
 - 1차 전환에서는 Emotion SSR 레지스트리와 테마를 구성했다. 후속 랜딩 작업에서 Tailwind와 레거시 전역 CSS를 제거했다.
 - 기존 서버의 .js ESM import를 유지하기 위해 Webpack의 extensionAlias를 사용한다. 실행 명령에 --webpack을 명시했다.
