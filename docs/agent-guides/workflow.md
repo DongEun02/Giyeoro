@@ -49,5 +49,5 @@
 
 - AGENTS.md는 작업 지침이다. 테스트·CI·브랜치 보호·자동 배포 설정을 대신하지 않는다.
 - Projects·Wiki 자동화는 `github-automation.md`를 따른다. 공개 문서 원본은 `docs/wiki/`이며 에이전트 지침은 Wiki 게시 대상이 아니다. 워크플로 파일 준비와 원격 활성화·검증 완료를 구분한다.
-- `.github/workflows/ci.yml`은 `dev`·`main` 대상 PR과 두 브랜치의 push에서 Node.js 24로 웹 타입 검사, 기존 테스트, NestJS 빌드를 실행한다. 워크플로가 브랜치에 반영된 후 Actions 결과를 확인한다. 필수 체크 지정은 GitHub 브랜치 규칙에서 관리한다.
+- `.github/workflows/ci.yml`은 `dev`·`main` 대상 PR과 두 브랜치의 push에서 Node.js 24로 웹 타입 검사, 기존 웹 테스트, NestJS 빌드를 각각 독립된 잡으로 실행한다. 워크플로가 브랜치에 반영된 후 Actions 결과를 확인한다. 필수 체크 지정은 GitHub 브랜치 규칙에서 관리한다.
 - 구조·명령·데이터 계약·디자인 결정이 바뀌면 관련 코드·테스트와 이 문서를 같은 작업에서 갱신한다. 작업마다 새 규칙을 덧붙이기보다 오래된 규칙을 수정하고 중복을 제거한다.
