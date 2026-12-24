@@ -27,7 +27,7 @@
 | `/api/workspace?operation=portfolio` | GET | 로그인한 본인의 미리보기 |
 | `/api/workspace?operation=portfolio-snapshot` | POST·GET | 공유본 생성·조회 |
 
-저장소 추천·이슈 분석 등 다른 API는 `api/`와 `server/` 구현을 확인합니다.
+Route Handler와 서버 서비스 구현은 각각 `apps/web/src/app/api/`와 `apps/web/server/`에서 확인합니다.
 
 ## 보존할 계약
 
@@ -39,4 +39,4 @@
 - 공개할 상태 선택은 현재 브라우저 localStorage에 있습니다.
 - 목록 조회에서도 사용자 정보를 갱신하는 현재 동작이 있습니다. 이전 시 조회·쓰기 경계를 확인합니다.
 
-스키마는 `database/migrations/`, 라우팅은 `server/workspaceApiService.ts`가 기준입니다.
+스키마는 `database/migrations/`, 라우팅은 `apps/web/server/workspaceApiService.ts`가 기준입니다.

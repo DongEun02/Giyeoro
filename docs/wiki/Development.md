@@ -4,11 +4,11 @@
 
 ```bash
 npm ci
-cp .env.example .env.local
+cp apps/web/.env.example apps/web/.env.local
 npm run dev
 ```
 
-Node.js와 개발용 PostgreSQL 연결이 필요합니다. `.env.local`에 DB 연결, GitHub OAuth·API, 세션 서명, APP_URL 설정을 넣습니다. 값은 저장소나 Wiki에 올리지 않습니다.
+명령은 저장소 루트에서 실행합니다. Node.js와 개발용 PostgreSQL 연결이 필요합니다. `apps/web/.env.local`에 DB 연결, GitHub OAuth·API, 세션 서명, APP_URL 설정을 넣습니다. 값은 저장소나 Wiki에 올리지 않습니다.
 로컬 주소는 `http://127.0.0.1:5173`, OAuth callback은 `/api/auth/github/callback`입니다.
 DB 초기 설정이 필요한 경우에만 실제 대상이 개발 DB인지 확인하고 마이그레이션을 수행합니다.
 
