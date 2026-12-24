@@ -111,7 +111,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     let active = true;
     setWorkspaceLoading(true);
     setWorkspaceError("");
-    syncWorkspaceItems(Object.values(readLegacyWorkspaceItems()), controller.signal)
+    const legacyItems = Object.values(readLegacyWorkspaceItems());
+    const loadItems = legacyItems.length > 0
+      ? syncWorkspaceItems(legacyItems, controller.signal)
+      : fetchWorkspaceItems(controller.signal);
+    loadItems
       .then(items => {
         if (!active) return;
         setTrackedTasks(indexWorkspaceItems(items));

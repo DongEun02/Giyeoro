@@ -8,4 +8,5 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 }
 
 const app = await NestFactory.create(AppModule);
+app.enableShutdownHooks();
 await app.listen(port, process.env.HOST || "127.0.0.1");

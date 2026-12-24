@@ -1,4 +1,8 @@
-import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
+import { parseCookies, readSessionUser, SESSION_COOKIE, signPayload, verifyPayload } from "../../../packages/workspace/session.js";
+import type { GithubUser, SessionPayload } from "../../../packages/workspace/session.js";
+
+export type { GithubUser };
 
 export type GithubAuthOptions = {
   clientId?: string;
@@ -6,14 +10,6 @@ export type GithubAuthOptions = {
   sessionSecret?: string;
   appUrl?: string;
   enforceLoopback?: boolean;
-};
-
-export type GithubUser = {
-  id: number;
-  login: string;
-  name: string;
-  avatarUrl: string;
-  profileUrl: string;
 };
 
 type AuthConfig = {
@@ -30,12 +26,7 @@ type OAuthFlowPayload = {
   expiresAt: number;
 };
 
-type SessionPayload = GithubUser & {
-  expiresAt: number;
-};
-
 const OAUTH_COOKIE = "giyeoro_oauth_flow";
-const SESSION_COOKIE = "giyeoro_session";
 const OAUTH_TTL_SECONDS = 10 * 60;
 const SESSION_TTL_SECONDS = 7 * 24 * 60 * 60;
 const GITHUB_API_VERSION = "2022-11-28";
@@ -84,22 +75,6 @@ const resolveConfig = (options: GithubAuthOptions = {}): AuthConfig | null => {
 
 const parseRequestUrl = (request: any) => new URL(request.url || "/", "http://127.0.0.1");
 
-const parseCookies = (request: any) => {
-  const cookieHeader = String(request.headers?.cookie || "");
-  return Object.fromEntries(cookieHeader.split(";").flatMap(entry => {
-    const separatorIndex = entry.indexOf("=");
-    if (separatorIndex < 0) return [];
-    const key = entry.slice(0, separatorIndex).trim();
-    const value = entry.slice(separatorIndex + 1).trim();
-    if (!key) return [];
-    try {
-      return [[key, decodeURIComponent(value)]];
-    } catch {
-      return [];
-    }
-  }));
-};
-
 const serializeCookie = (
   name: string,
   value: string,
@@ -117,32 +92,6 @@ const clearCookie = (name: string, secure: boolean) => serializeCookie(name, "",
   maxAge: 0,
   secure
 });
-
-const signPayload = (payload: unknown, secret: string, purpose: string) => {
-  const encodedPayload = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
-  const signature = createHmac("sha256", secret)
-    .update(`${purpose}.${encodedPayload}`)
-    .digest("base64url");
-  return `${encodedPayload}.${signature}`;
-};
-
-const verifyPayload = <T>(token: string, secret: string, purpose: string): T | null => {
-  const [encodedPayload, providedSignature, ...rest] = token.split(".");
-  if (!encodedPayload || !providedSignature || rest.length > 0) return null;
-
-  const expectedSignature = createHmac("sha256", secret)
-    .update(`${purpose}.${encodedPayload}`)
-    .digest("base64url");
-  const provided = Buffer.from(providedSignature);
-  const expected = Buffer.from(expectedSignature);
-  if (provided.length !== expected.length || !timingSafeEqual(provided, expected)) return null;
-
-  try {
-    return JSON.parse(Buffer.from(encodedPayload, "base64url").toString("utf8")) as T;
-  } catch {
-    return null;
-  }
-};
 
 const normalizeReturnTo = (value: string | null) => {
   const candidate = String(value || "/").trim();
@@ -274,7 +223,7 @@ export const handleGithubAuthCallbackRequest = async (
   if (!config) return jsonResponse(response, 503, { error: "GitHub 로그인 환경변수가 올바르게 설정되지 않았습니다." });
 
   const requestUrl = parseRequestUrl(request);
-  const cookies = parseCookies(request);
+  const cookies = parseCookies(String(request.headers?.cookie || ""));
   const flow = verifyPayload<OAuthFlowPayload>(cookies[OAUTH_COOKIE] || "", config.sessionSecret, "oauth-flow");
   const returnTo = flow?.returnTo || "/";
 
@@ -322,7 +271,7 @@ export const handleGithubSessionRequest = (request: any, response: any, options:
   const config = resolveConfig(options);
   if (!config) return jsonResponse(response, 503, { error: "GitHub 로그인 환경변수가 올바르게 설정되지 않았습니다." });
 
-  const cookies = parseCookies(request);
+  const cookies = parseCookies(String(request.headers?.cookie || ""));
   const session = verifyPayload<SessionPayload>(cookies[SESSION_COOKIE] || "", config.sessionSecret, "session");
   if (!session || session.expiresAt < Date.now()) {
     response.setHeader("Set-Cookie", clearCookie(SESSION_COOKIE, isSecure(config)));
@@ -340,21 +289,7 @@ export const readGithubSessionUser = (
   const config = resolveConfig(options);
   if (!config) return null;
 
-  const cookies = parseCookies(request);
-  const session = verifyPayload<SessionPayload>(
-    cookies[SESSION_COOKIE] || "",
-    config.sessionSecret,
-    "session"
-  );
-  if (
-    !session
-    || session.expiresAt < Date.now()
-    || !Number.isInteger(session.id)
-    || !/^[A-Za-z0-9-]{1,39}$/.test(session.login)
-  ) return null;
-
-  const { expiresAt: _expiresAt, ...user } = session;
-  return user;
+  return readSessionUser(String(request.headers?.cookie || ""), config.sessionSecret);
 };
 
 export const handleGithubLogoutRequest = (request: any, response: any, options: GithubAuthOptions = {}) => {

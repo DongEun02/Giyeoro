@@ -24,14 +24,14 @@
 
 ### 현재 실행 가능한 명령
 
-명령은 저장소 루트에서 실행한다. `npm ci`는 workspace를 설치하고 웹과 API 명령은 각각 `apps/web`과 `apps/api`에서 실행된다. 로컬 환경 파일은 `apps/web/.env.local`, `apps/web/.env.development.local`에 둔다.
+명령은 저장소 루트에서 실행한다. `npm ci`는 workspace를 설치하고 웹과 API 명령은 각각 `apps/web`과 `apps/api`에서 실행된다. 웹 로컬 환경 파일은 `apps/web/.env.local`, `apps/web/.env.development.local`에 둔다. NestJS용 로컬 파일은 `apps/api/.env.local`에 두고 `npm run dev:api -- --env-file .env.local`로 로드한다.
 
 | 명령 | 목적 |
 | --- | --- |
 | `npm ci` | lockfile 기준 의존성 설치 |
 | `npm run dev` | 로컬 Next.js 개발 서버 |
 | `npm run typecheck` | TypeScript 타입 검사 |
-| `npm test` | package.json에 명시된 테스트 실행 |
+| `npm test` | 웹의 기존 Node 테스트와 Jest 단위 테스트 실행 |
 | `npm run build` | Next.js 프로덕션 빌드·타입 검사 |
 | `npm run preview` | Next.js 프로덕션 서버 실행 |
 | `npm run dev:api` | NestJS 개발 서버 시작과 변경 감시 |
@@ -39,8 +39,8 @@
 | `npm run start:api` | 빌드한 NestJS 서버 실행 |
 
 - 관련 테스트를 먼저 실행하고 통합 변경 시 `npm test`와 `npm run build`를 실행한다. `build`에 타입 검사가 포함되므로 동일 변경에서 타입 검사를 불필요하게 반복하지 않는다.
-- 테스트는 `apps/web/package.json`에 파일을 열거하는 방식이다. 새 테스트를 추가하면 전체 테스트 명령에 포함되는지 확인한다.
-- 목표 테스트 체계는 Jest 단위 테스트, Jest·React Testing Library 컴포넌트 통합 테스트, Playwright E2E다. 작성·이전·설정 전 `testing.md`를 읽는다. 현재 `npm test`는 Node 테스트 러너이며 목표 도구의 설치·스크립트 구성을 완료했다고 가정하지 않는다.
+- 기존 Node 테스트는 `apps/web/package.json`에 파일을 열거한다. Jest 단위 테스트는 `apps/web/tests/unit/`에서 탐색한다.
+- 테스트 작성·이전·설정 전 `testing.md`를 읽는다. Jest·React Testing Library 컴포넌트 통합 테스트와 Playwright E2E는 각각의 명령으로 실행한다.
 - 핵심 회귀 기준: 기존 계정의 기여 목록 일치, 다른 사용자의 비공개 작업 접근 차단, 숨김·복구 유지, 동기화 커서·중복 방지, 기존 공유 링크의 비로그인 조회와 내용 보존.
 - 목록 초기 표시와 GitHub 동기화 완료는 별도 지표로 다룬다. 성능 개선을 주장하려면 같은 조건에서 전후 값을 측정한다.
 - 비밀 값은 환경변수로 주입한다. `.env` 내용, DB 연결 문자열, OAuth secret, 세션 키를 커밋·문서·로그에 노출하지 않는다.
@@ -49,5 +49,5 @@
 
 - AGENTS.md는 작업 지침이다. 테스트·CI·브랜치 보호·자동 배포 설정을 대신하지 않는다.
 - Projects·Wiki 자동화는 `github-automation.md`를 따른다. 공개 문서 원본은 `docs/wiki/`이며 에이전트 지침은 Wiki 게시 대상이 아니다. 워크플로 파일 준비와 원격 활성화·검증 완료를 구분한다.
-- `.github/workflows/ci.yml`은 `dev`·`main` 대상 PR과 두 브랜치의 push에서 Node.js 24로 웹 타입 검사, 기존 웹 테스트, NestJS 빌드를 각각 독립된 잡으로 실행한다. 워크플로가 브랜치에 반영된 후 Actions 결과를 확인한다. 필수 체크 지정은 GitHub 브랜치 규칙에서 관리한다.
+- `.github/workflows/ci.yml`은 `dev`·`main` 대상 PR과 두 브랜치의 push에서 Node.js 24로 웹 타입 검사, 웹 테스트, NestJS 빌드를 각각 독립된 잡으로 실행한다. 워크플로가 브랜치에 반영된 후 Actions 결과를 확인한다. 필수 체크 지정은 GitHub 브랜치 규칙에서 관리한다.
 - 구조·명령·데이터 계약·디자인 결정이 바뀌면 관련 코드·테스트와 이 문서를 같은 작업에서 갱신한다. 작업마다 새 규칙을 덧붙이기보다 오래된 규칙을 수정하고 중복을 제거한다.

@@ -1,0 +1,9 @@
+{
+  "name": "@giyeoro/workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "drizzle-orm": "^0.45.2"
+  }
+}
