@@ -21,14 +21,14 @@
 
 ## 로컬 실행
 
-Next.js App Router 기반입니다. Node.js 20.9 이상과 PostgreSQL 데이터베이스가 필요합니다. GitHub OAuth 앱의 callback URL은 `http://127.0.0.1:5173/api/auth/github/callback`로 설정합니다.
+Next.js App Router 앱은 `apps/web`에 있습니다. 명령은 저장소 루트에서 실행합니다. Node.js 20.9 이상과 PostgreSQL 데이터베이스가 필요합니다. GitHub OAuth 앱의 callback URL은 `http://127.0.0.1:5173/api/auth/github/callback`로 설정합니다.
 
 ```bash
 npm ci
-cp .env.example .env.local
+cp apps/web/.env.example apps/web/.env.local
 ```
 
-`.env.local`에 다음 값을 설정합니다.
+`apps/web/.env.local`에 다음 값을 설정합니다. 기존 설치를 전환할 때는 루트에서 사용하던 `.env.local`과 `.env.development.local`의 설정을 해당 파일명으로 `apps/web`에 옮깁니다.
 
 | 변수 | 용도 |
 | --- | --- |
@@ -63,18 +63,22 @@ GitHub 프로필, 동기화한 공개 PR, 숨긴 프로젝트와 동기화 상�
 
 ## App Router 전환과 스타일
 
-페이지·레이아웃·API는 `src/app/`, 현재 화면은 `src/views/`에 있습니다. Nest 이전까지 인증·기여 API는 기존 서버 서비스를 Route Handler에서 재사용합니다. 이전 이슈·번역 화면용 API는 포함하지 않습니다.
+페이지·레이아웃·API는 `apps/web/src/app/`, 현재 화면은 `apps/web/src/views/`에 있습니다. Nest 이전까지 인증·기여 API는 기존 서버 서비스를 Route Handler에서 재사용합니다. 이전 이슈·번역 화면용 API는 포함하지 않습니다.
 페이지 메타데이터는 서버에서 생성하지만 로그인한 기여 데이터 조회는 아직 클라이언트 방식입니다. DB와 공유 링크의 데이터 계약은 변경하지 않습니다.
 
 화면 스타일은 Figma 기반 Emotion 테마와 SSR 레지스트리를 사용합니다. 화면 전용 스타일은 화면 컴포넌트 옆에 둡니다.
 
 ### 테스트 도구
 
-- 단위: Jest (`npm run test:unit`, `tests/unit/`)
-- 컴포넌트: Jest + RTL (`npm run test:components`, `tests/components/`)
-- E2E: Playwright (`npm run test:e2e`, `tests/e2e/`)
+- 단위: Jest (`npm run test:unit`, `apps/web/tests/unit/`)
+- 컴포넌트: Jest + RTL (`npm run test:components`, `apps/web/tests/components/`)
+- E2E: Playwright (`npm run test:e2e`, `apps/web/tests/e2e/`)
 
 요청에 따라 새 테스트 코드는 추가하지 않았습니다. 해당 명령은 테스트 파일 작성 후 사용하며 현재는 No tests found가 나올 수 있습니다. 기존 테스트는 `npm test`로 실행합니다. Playwright 브라우저가 없다면 `npx playwright install chromium`으로 설치합니다.
+
+## Vercel 배포 설정
+
+이 구조가 배포되는 브랜치에 반영되면 Vercel 프로젝트의 Root Directory를 `apps/web`으로 설정합니다. 프로젝트의 `vercel.json`은 `apps/web`에 있고, npm workspace의 lockfile은 저장소 루트에 있습니다.
 
 ### GA 환경변수 변경
 

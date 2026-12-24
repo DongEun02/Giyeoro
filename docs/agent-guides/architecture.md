@@ -4,18 +4,21 @@
 
 | 경로 | 역할 |
 | --- | --- |
-| `src/app/` | Next.js App Router 페이지·레이아웃·공통 클라이언트 셸·API Route Handlers |
-| `src/views/` | 랜딩·대시보드·포트폴리오·개인정보 화면과 해당 화면의 전용 스타일 |
-| `src/shared/ui/` | 여러 화면에서 사용하는 공용 UI |
-| `src/shared/layout/` | 앱 공통 헤더·푸터와 레이아웃 구성 요소 |
-| `src/styles/` | Figma 기반 Emotion 테마·타입과 전역 스타일 |
-| `server/routeAdapter.ts` | Nest 이전까지 기존 Node 핸들러를 Web Request/Response에 연결하는 임시 어댑터 |
-| `server/` | 인증, DB 접근, GitHub 연동과 서버 서비스 |
-| 루트 `shared/` | 프론트·서버가 공유하는 타입과 규칙 |
+| `apps/web/src/app/` | Next.js App Router 페이지·레이아웃·공통 클라이언트 셸·API Route Handlers |
+| `apps/web/src/views/` | 랜딩·대시보드·포트폴리오·개인정보 화면과 해당 화면의 전용 스타일 |
+| `apps/web/src/shared/ui/` | 여러 화면에서 사용하는 공용 UI |
+| `apps/web/src/shared/layout/` | 앱 공통 헤더·푸터와 레이아웃 구성 요소 |
+| `apps/web/src/styles/` | Figma 기반 Emotion 테마·타입과 전역 스타일 |
+| `apps/web/server/routeAdapter.ts` | Nest 이전까지 기존 Node 핸들러를 Web Request/Response에 연결하는 임시 어댑터 |
+| `apps/web/server/` | 인증, DB 접근, GitHub 연동과 서버 서비스 |
+| `apps/web/shared/` | 프론트·서버가 공유하는 타입과 규칙 |
 | `database/migrations/` | PostgreSQL SQL 마이그레이션 |
-| `scripts/` | 마이그레이션, PR 복구, 저장소 카탈로그 관리 |
-| `vercel.json` | Next.js 프레임워크 지정과 응답 헤더 |
+| `apps/web/scripts/` | DB 마이그레이션 실행, PR 복구, 저장소 카탈로그 관리 |
+| 루트 `scripts/` | GitHub Wiki 동기화 자동화 |
+| `apps/web/vercel.json` | Next.js 프레임워크 지정과 응답 헤더 |
 
+- 루트 `package.json`에서 npm workspace를 구성하고 웹 명령을 `apps/web`으로 전달한다. lockfile은 루트에 둔다.
+- 이 구조를 Vercel에 배포할 때 프로젝트의 Root Directory를 `apps/web`으로 설정한다.
 - 현재 DB 접근은 Drizzle과 `pg`를 사용한다. 스키마는 SQL 마이그레이션과 실제 쿼리를 함께 확인한다.
 - `/api/workspace`는 `operation` 파라미터로 기여 목록, 동기화, PR 조회, 포트폴리오 미리보기, 공유 스냅샷 기능을 분기한다.
 - README와 코드의 설명이 다르면 실행 코드·테스트·실제 설정을 확인해 차이를 명시한다. 예를 들어 포트폴리오 미리보기와 비로그인 공유본 조회의 권한을 혼동하지 않는다.

@@ -49,7 +49,7 @@
 ## 현재 도구 구성
 
 - Jest와 next/jest, RTL·jest-dom·user-event, Playwright를 설치하고 설정했다. 기존 테스트는 `npm test`와 `npm run test:legacy`로 유지한다.
-- 새 단위 테스트 위치는 `tests/unit/**/*.test.ts`, 컴포넌트 테스트는 `tests/components/**/*.test.tsx`, E2E는 `tests/e2e/`다. `tests/setup.ts`는 jest-dom 설정이다.
-- 명령은 `npm run test:unit`, `npm run test:components`, `npm run test:e2e`다. 현재 새 테스트 파일은 없으므로 실행하면 No tests found가 나올 수 있다.
+- 새 단위 테스트 위치는 `apps/web/tests/unit/**/*.test.ts`, 컴포넌트 테스트는 `apps/web/tests/components/**/*.test.tsx`, E2E는 `apps/web/tests/e2e/`다. `apps/web/tests/setup.ts`는 jest-dom 설정이다.
+- 저장소 루트에서 실행하는 명령은 `npm run test:unit`, `npm run test:components`, `npm run test:e2e`다. 현재 새 테스트 파일은 없으므로 실행하면 No tests found가 나올 수 있다.
 - 사용자가 컴포넌트를 재설계할 예정이므로 이번 구조 전환에는 새 테스트 코드를 작성하지 않도록 요청했다. 기존 테스트는 삭제하지 않는다.
 - Playwright는 전용 서버를 띄우고 DB·GitHub 토큰을 비워 운영 데이터에 쓰지 않도록 구성했다. 실제 DB 검증을 추가할 때 개발 DB 대상을 명시해야 한다.

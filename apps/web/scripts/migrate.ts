@@ -11,7 +11,7 @@ if (!databaseUrl) {
   throw new Error("DATABASE_URL이 설정되지 않았습니다.");
 }
 
-const migrationsUrl = new URL("../database/migrations/", import.meta.url);
+const migrationsUrl = new URL("../../../database/migrations/", import.meta.url);
 const migrationsDirectory = fileURLToPath(migrationsUrl);
 const pool = new Pool({
   connectionString: enforceVerifiedPostgresTls(databaseUrl),
