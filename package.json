@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "workspaces": [
-    "apps/web"
+    "apps/web",
+    "apps/api"
   ],
   "scripts": {
     "dev": "npm run dev --workspace apps/web --",
@@ -18,7 +19,10 @@
     "test:legacy": "npm run test:legacy --workspace apps/web --",
     "test:unit": "npm run test:unit --workspace apps/web --",
     "test:components": "npm run test:components --workspace apps/web --",
-    "test:e2e": "npm run test:e2e --workspace apps/web --"
+    "test:e2e": "npm run test:e2e --workspace apps/web --",
+    "dev:api": "npm run dev --workspace apps/api --",
+    "build:api": "npm run build --workspace apps/api --",
+    "start:api": "npm run start --workspace apps/api --"
   },
   "engines": {
     "node": ">=20.9.0"

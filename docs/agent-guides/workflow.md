@@ -24,7 +24,7 @@
 
 ### 현재 실행 가능한 명령
 
-명령은 저장소 루트에서 실행한다. `npm ci`는 workspace를 설치하고 각 앱 명령은 `apps/web`에서 실행된다. 로컬 환경 파일은 `apps/web/.env.local`, `apps/web/.env.development.local`에 둔다.
+명령은 저장소 루트에서 실행한다. `npm ci`는 workspace를 설치하고 웹과 API 명령은 각각 `apps/web`과 `apps/api`에서 실행된다. 로컬 환경 파일은 `apps/web/.env.local`, `apps/web/.env.development.local`에 둔다.
 
 | 명령 | 목적 |
 | --- | --- |
@@ -34,6 +34,9 @@
 | `npm test` | package.json에 명시된 테스트 실행 |
 | `npm run build` | Next.js 프로덕션 빌드·타입 검사 |
 | `npm run preview` | Next.js 프로덕션 서버 실행 |
+| `npm run dev:api` | NestJS 개발 서버 시작과 변경 감시 |
+| `npm run build:api` | NestJS 컴파일·타입 검사 |
+| `npm run start:api` | 빌드한 NestJS 서버 실행 |
 
 - 관련 테스트를 먼저 실행하고 통합 변경 시 `npm test`와 `npm run build`를 실행한다. `build`에 타입 검사가 포함되므로 동일 변경에서 타입 검사를 불필요하게 반복하지 않는다.
 - 테스트는 `apps/web/package.json`에 파일을 열거하는 방식이다. 새 테스트를 추가하면 전체 테스트 명령에 포함되는지 확인한다.
