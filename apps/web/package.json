@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev --webpack --hostname 127.0.0.1 --port 5173",
     "build": "next build --webpack",
-    "test": "npm run test:legacy",
+    "test": "npm run test:legacy && npm run test:unit",
     "db:migrate": "dotenv -e .env.local -e .env.development.local -- tsx scripts/migrate.ts",
     "db:recover-prs": "dotenv -e .env.local -e .env.development.local -- tsx scripts/recoverMissingPullRequests.ts",
     "db:sync-catalog": "dotenv -e .env.local -e .env.development.local -- tsx scripts/syncDeepWikiCatalog.ts",
@@ -22,6 +22,7 @@
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@giyeoro/workspace": "0.1.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/functions": "^3.7.5",
     "drizzle-orm": "^0.45.2",

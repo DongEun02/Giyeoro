@@ -4,7 +4,7 @@
 
 - 화면: `apps/web`의 Next.js App Router
 - 백엔드: Next.js Route Handlers와 기존 `apps/web/server/` 서비스
-- NestJS: `apps/api`에서 서버 실행 및 `GET /health` 제공
+- NestJS: `apps/api`에서 `GET /health`와 기여 목록 조회 제공. 웹에 `WORKSPACE_API_URL`을 설정하면 목록 GET을 NestJS에 전달합니다.
 - DB: Neon PostgreSQL, Drizzle과 pg
 - 로그인: GitHub OAuth와 서명된 세션 쿠키
 - 공유: 생성 시점의 포트폴리오를 JSONB 스냅샷으로 저장

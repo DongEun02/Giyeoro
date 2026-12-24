@@ -44,7 +44,7 @@ cp apps/web/.env.example apps/web/.env.local
 npm run dev
 ```
 
-브라우저에서 `http://127.0.0.1:5173`을 엽니다. `npm run build`로 타입 검사와 프로덕션 빌드를, `npm run start`로 프로덕션 서버를 실행합니다. `npm test`는 기존 테스트를 실행합니다. 개발 DB 초기 설정이 필요한 경우에만 연결 대상을 확인하고 `npm run db:migrate`를 실행합니다.
+브라우저에서 `http://127.0.0.1:5173`을 엽니다. `npm run build`로 타입 검사와 프로덕션 빌드를, `npm run start`로 프로덕션 서버를 실행합니다. `npm test`는 기존 Node 테스트와 Jest 단위 테스트를 실행합니다. 개발 DB 초기 설정이 필요한 경우에만 연결 대상을 확인하고 `npm run db:migrate`를 실행합니다.
 
 ## NestJS API 로컬 실행
 
@@ -55,7 +55,15 @@ npm run dev:api
 curl http://127.0.0.1:3001/health
 ```
 
-`GET /health`는 `200 OK`와 `{"status":"ok"}`를 반환합니다. 기본 주소는 `127.0.0.1:3001`이며, 실행 환경에서 `HOST`와 `PORT`를 지정할 수 있습니다. 빌드한 서버는 `npm run build:api` 후 `npm run start:api`로 실행합니다. 인증과 기여 API는 현재 Next.js Route Handler에서 처리합니다.
+`GET /health`는 `200 OK`와 `{"status":"ok"}`를 반환합니다. 기본 주소는 `127.0.0.1:3001`이며, 실행 환경에서 `HOST`와 `PORT`를 지정할 수 있습니다. 빌드한 서버는 `npm run build:api` 후 `npm run start:api`로 실행합니다. GitHub 로그인과 세션 발급은 Next.js가 담당합니다.
+
+### 기여 목록 연결
+
+1. `apps/api/.env.example`을 `apps/api/.env.local`로 복사하고, `DATABASE_URL`에 웹 앱과 같은 개발 DB를, `AUTH_SESSION_SECRET`에 웹 앱과 같은 세션 서명 값을 설정합니다.
+2. `apps/web/.env.local`에 `WORKSPACE_API_URL=http://127.0.0.1:3001`을 추가합니다.
+3. 저장소 루트에서 API를 `npm run dev:api -- --env-file .env.local`로 시작하고, 다른 터미널에서 웹을 `npm run dev`로 실행합니다.
+
+`WORKSPACE_API_URL`은 서버에서만 사용합니다. 설정하면 `operation`이 없는 `GET /api/workspace`를 NestJS의 `GET /workspace`로 전달합니다. 변수가 비어 있으면 기존 Next.js 핸들러를 사용합니다. 원격 NestJS 주소에는 HTTPS를 사용합니다. 첫 화면은 평소 목록 GET을 사용하고, 브라우저에 이전할 기여 기록이 있을 때는 기존 POST로 가져옵니다.
 
 ## 누락된 기여 복구
 
@@ -85,7 +93,7 @@ GitHub 프로필, 동기화한 공개 PR, 숨긴 프로젝트와 동기화 상�
 - 컴포넌트: Jest + RTL (`npm run test:components`, `apps/web/tests/components/`)
 - E2E: Playwright (`npm run test:e2e`, `apps/web/tests/e2e/`)
 
-요청에 따라 새 테스트 코드는 추가하지 않았습니다. 해당 명령은 테스트 파일 작성 후 사용하며 현재는 No tests found가 나올 수 있습니다. 기존 테스트는 `npm test`로 실행합니다. Playwright 브라우저가 없다면 `npx playwright install chromium`으로 설치합니다.
+`npm test`에는 기존 Node 테스트와 기여 목록 전달을 검증하는 Jest 단위 테스트가 포함됩니다. 컴포넌트·E2E는 테스트 대상 파일이 없으면 No tests found가 나올 수 있습니다. Playwright 브라우저가 없다면 `npx playwright install chromium`으로 설치합니다.
 
 ## Vercel 배포 설정
 

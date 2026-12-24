@@ -27,6 +27,8 @@
 | `/api/workspace?operation=portfolio` | GET | 로그인한 본인의 미리보기 |
 | `/api/workspace?operation=portfolio-snapshot` | POST·GET | 공유본 생성·조회 |
 
+`WORKSPACE_API_URL`을 설정하면 `operation`이 없는 `GET /api/workspace`만 NestJS의 `GET /workspace`로 전달됩니다. NestJS는 기존 세션 쿠키를 검증하고 같은 목록 응답 형식을 사용합니다.
+
 Route Handler와 서버 서비스 구현은 각각 `apps/web/src/app/api/`와 `apps/web/server/`에서 확인합니다.
 
 ## 보존할 계약
